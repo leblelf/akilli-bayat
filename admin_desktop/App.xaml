@@ -1,0 +1,18 @@
+<Application x:Class="AkilliBayatAdmin.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:AkilliBayatAdmin.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/DesignSystem.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converters:BooleanToVisibilityConverter x:Key="BoolVisibility"/>
+            <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolVisibility"/>
+            <converters:StringEqualsToVisibilityConverter x:Key="PageVisibility"/>
+            <converters:SidebarWidthConverter x:Key="SidebarWidth"/>
+            <converters:StringNotEmptyToVisibilityConverter x:Key="StringNotEmptyVisibility"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

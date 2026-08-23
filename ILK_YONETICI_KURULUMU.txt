@@ -1,0 +1,30 @@
+AKILLI BAYAT İLK SÜPER ADMIN KURULUMU
+====================================
+
+Önerilen ilk yönetici:
+E-posta: admin@akillibayat.gov.tr
+Güncel yönetici parolası: AkilliBayat2026!
+
+Bu parola yalnızca ilk kurulum içindir. İlk girişte değiştirilmelidir.
+
+MongoDB ve ilk yönetici bu bilgisayarda 30 Temmuz 2026 tarihinde oluşturuldu.
+MongoDB servisi Windows ile otomatik başlayacak şekilde ayarlandı.
+
+Başka bir bilgisayarda kurulum için:
+
+1. MongoDB'yi başlatın.
+2. backend/.env.example dosyasını backend/.env olarak kopyalayın.
+3. .env içinde MongoDB ve JWT alanlarını düzenleyin.
+4. Aşağıdaki değerleri .env içine ekleyin:
+
+BOOTSTRAP_ADMIN_EMAIL=admin@akillibayat.gov.tr
+BOOTSTRAP_ADMIN_PASSWORD=AkilliBayat2026!
+BOOTSTRAP_ADMIN_FIRST_NAME=Sistem
+BOOTSTRAP_ADMIN_LAST_NAME=Yöneticisi
+
+5. backend klasöründe çalıştırın:
+
+npm.cmd run seed:superadmin
+
+Komut tekrar çalıştırılırsa ikinci bir süper admin oluşturmaz.
+Kurulumdan sonra BOOTSTRAP_ADMIN_PASSWORD değerini .env dosyasından kaldırın.

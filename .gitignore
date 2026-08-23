@@ -1,0 +1,24 @@
+# Yerel ve hassas yapılandırma
+**/.env
+**/.env.development
+**/.env.staging
+**/.env.production
+!.env.example
+
+# Bağımlılıklar ve derleme çıktıları
+**/node_modules/
+**/bin/
+**/obj/
+**/publish/
+**/installer/output/
+**/updates/*.exe
+backend/updates/
+*.user
+*.suo
+*.log
+
+# Yerel veriler
+uploads/
+coverage/
+.vs/
+Akilli_Bayat_Teslim_Paketi/
