@@ -49,7 +49,6 @@ describe('Akıllı Bayat API', () => {
       phone: '05321234567',
       password: 'Guvenli123!',
     }).expect(201);
-    requestId = response.body.data._id;
     accessToken = response.body.data.accessToken;
     refreshToken = response.body.data.refreshToken;
     assert.equal(response.body.data.user.role, 'citizen');
@@ -80,6 +79,7 @@ describe('Akıllı Bayat API', () => {
         longitude: 34.26,
         urgency: 'high',
       }).expect(201);
+    requestId = response.body.data._id;
     assert.match(response.body.data.trackingNumber, /^BYT-\d{4}-[A-Z0-9]{6}$/);
   });
 
