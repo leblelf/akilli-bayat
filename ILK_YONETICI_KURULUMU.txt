@@ -1,30 +1,20 @@
-AKILLI BAYAT İLK SÜPER ADMIN KURULUMU
-====================================
+AKILLI BAYAT — İLK YÖNETİCİ KURULUMU
 
-Önerilen ilk yönetici:
-E-posta: admin@akillibayat.gov.tr
-Güncel yönetici parolası: AkilliBayat2026!
+Bu belgede ortak veya gerçek bir yönetici parolası bulunmaz.
+Önce docs/SETUP_AND_RUN.md ve docs/SECURITY_DEPLOYMENT_CHECKLIST.md belgelerini okuyun.
 
-Bu parola yalnızca ilk kurulum içindir. İlk girişte değiştirilmelidir.
+İlk hesabı yalnızca sunucunun güvenli ortamında oluşturun:
+1. BOOTSTRAP_ADMIN_EMAIL, BOOTSTRAP_ADMIN_FIRST_NAME ve BOOTSTRAP_ADMIN_LAST_NAME değerlerini tanımlayın.
+2. BOOTSTRAP_ADMIN_PASSWORD için benzersiz, rastgele ve tek kullanımlık parola kullanın.
+   En az 12 karakter, harf ve harf dışı karakter; en fazla 72 UTF-8 byte.
+3. backend klasöründe npm run seed:superadmin çalıştırın.
+4. İlk girişte zorunlu parola değişikliğini ve gerekli MFA kurulumunu tamamlayın.
+5. Başlangıç parolasını ortamdan kaldırın. Sırları Git'e, istemci paketine veya destek mesajına koymayın.
 
-MongoDB ve ilk yönetici bu bilgisayarda 30 Temmuz 2026 tarihinde oluşturuldu.
-MongoDB servisi Windows ile otomatik başlayacak şekilde ayarlandı.
+Önceki belgelerde veya paketlerde paylaşılmış parolalar artık güvenilir kabul edilmemelidir.
+Yetkili operatör, yedekleme ve erişim planıyla bu parolaları ve dağıtılmış sunucu anahtarlarını değiştirmelidir.
+Bu geliştirme çalışması canlı hesapları veya anahtarları otomatik değiştirmemiştir.
 
-Başka bir bilgisayarda kurulum için:
-
-1. MongoDB'yi başlatın.
-2. backend/.env.example dosyasını backend/.env olarak kopyalayın.
-3. .env içinde MongoDB ve JWT alanlarını düzenleyin.
-4. Aşağıdaki değerleri .env içine ekleyin:
-
-BOOTSTRAP_ADMIN_EMAIL=admin@akillibayat.gov.tr
-BOOTSTRAP_ADMIN_PASSWORD=AkilliBayat2026!
-BOOTSTRAP_ADMIN_FIRST_NAME=Sistem
-BOOTSTRAP_ADMIN_LAST_NAME=Yöneticisi
-
-5. backend klasöründe çalıştırın:
-
-npm.cmd run seed:superadmin
-
-Komut tekrar çalıştırılırsa ikinci bir süper admin oluşturmaz.
-Kurulumdan sonra BOOTSTRAP_ADMIN_PASSWORD değerini .env dosyasından kaldırın.
+Windows uygulaması yalnızca API istemcisidir. Merkezi HTTPS API adresini AKILLI_BAYAT_API_URL ile tanımlayın.
+Yerel geliştirme için AKILLI_BAYAT_ENABLE_LOCAL_DEV=1 ve açık bir loopback API adresi gerekir.
+Kurumsal hesap oluşturma vatandaş kaydından yapılmaz.

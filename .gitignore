@@ -3,7 +3,9 @@
 **/.env.development
 **/.env.staging
 **/.env.production
+**/.env.*
 !.env.example
+!**/.env.example
 
 # Bağımlılıklar ve derleme çıktıları
 **/node_modules/
@@ -16,9 +18,38 @@ backend/updates/
 *.user
 *.suo
 *.log
+admin_desktop/update-result*.json
 
 # Yerel veriler
 uploads/
 coverage/
 .vs/
+backend/private-storage/
+backend/private-storage-*/
+*.pfx
+*.p12
+*.pem
+*.key
+*.bak
+*.dump
 Akilli_Bayat_Teslim_Paketi/
+verification/design-review/
+.tools/
+artifacts/
+.runtime/
+demo-accounts.json
+private-config.json
+citizen-platform-accounts.json
+**/.runtime*/
+**/session-*.json
+**/session-*.bin
+**/session-*.dpapi
+**/client-settings*.json
+**/local-backup*/
+mobile_android/.gradle/
+mobile_android/**/build/
+mobile_android/app/src/main/assets/
+mobile_android/app/src/main/res/drawable/app_icon.png
+mobile_android/local.properties
+*.jks
+*.keystore

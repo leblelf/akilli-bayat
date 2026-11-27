@@ -1,0 +1,31 @@
+<UserControl x:Class="AkilliBayatAdmin.Views.SurveyResultsView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Border Style="{StaticResource Card}" Margin="0,0,0,16"><StackPanel>
+  <DockPanel><Button DockPanel.Dock="Right" Content="Kapat" Style="{StaticResource SecondaryButton}" Command="{Binding CloseSurveyResultsCommand}"/><StackPanel><TextBlock Text="Anket Sonuçları" Style="{StaticResource SectionTitle}"/><TextBlock Text="{Binding SurveyResults.Title}" TextWrapping="Wrap" Margin="0,8,0,0"/></StackPanel></DockPanel>
+  <TextBlock Text="{Binding SurveyPageLabel}" FontSize="22" FontWeight="SemiBold" Margin="0,16,0,8"/>
+  <WrapPanel Margin="0,0,0,12">
+   <StackPanel Margin="0,0,12,0"><TextBlock Text="Katılımcı adı" Style="{StaticResource Caption}"/><TextBox Width="200" Text="{Binding SurveySearch, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Anket katılımcısı ara"/></StackPanel>
+   <StackPanel Margin="0,0,12,0"><TextBlock Text="Mahalle (tam adı)" Style="{StaticResource Caption}"/><TextBox Width="180" Text="{Binding SurveyNeighborhood, UpdateSourceTrigger=PropertyChanged}"/></StackPanel>
+   <Button Content="Filtrele" Style="{StaticResource PrimaryButton}" Command="{Binding ApplySurveyFilterCommand}" VerticalAlignment="Bottom"/>
+   <Button Content="Temizle" Style="{StaticResource SecondaryButton}" Command="{Binding ResetSurveyFilterCommand}" Margin="8,0" VerticalAlignment="Bottom"/>
+   <Button Content="Sonuçları Yenile" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshSurveyResultsCommand}" VerticalAlignment="Bottom"/>
+  </WrapPanel>
+  <ProgressBar Height="4" IsIndeterminate="True" Visibility="{Binding SurveyResultsBusy, Converter={StaticResource BoolVisibility}}"/>
+  <TextBlock Text="{Binding SurveyMessage}" Style="{StaticResource BodySecondary}" TextWrapping="Wrap" Margin="0,8,0,16"/>
+  <ItemsControl ItemsSource="{Binding SurveyResults.Questions}"><ItemsControl.ItemTemplate><DataTemplate><StackPanel Margin="0,0,0,20">
+   <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitle}"/><TextBlock Text="{Binding CountLabel}" Style="{StaticResource BodySecondary}" Margin="0,4,0,12"/>
+   <ItemsControl ItemsSource="{Binding Options}"><ItemsControl.ItemTemplate><DataTemplate><Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/><ColumnDefinition Width="145"/></Grid.ColumnDefinitions>
+    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
+    <ProgressBar Grid.Column="1" Height="14" Maximum="100" Value="{Binding Percentage}" AutomationProperties.Name="Seçeneğin yüzde dağılımı"/>
+    <TextBlock Grid.Column="2" Text="{Binding PercentageLabel}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+   </Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+  </StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+  <TextBlock Text="Kim, ne yanıt verdi?" Style="{StaticResource SectionTitle}" Margin="0,4,0,12"/>
+  <DataGrid ItemsSource="{Binding SurveyResults.Responses}" Height="300" RowHeight="NaN" MinRowHeight="54" IsReadOnly="True" AutoGenerateColumns="False"><DataGrid.Columns>
+   <DataGridTextColumn Header="Katılımcı" Binding="{Binding CitizenName}" Width="170"/><DataGridTextColumn Header="Mahalle" Binding="{Binding Neighborhood}" Width="150"/>
+   <DataGridTemplateColumn Header="Yanıtlar" Width="*" MinWidth="280"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding AnswerText}" TextWrapping="Wrap" Margin="0,8"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+   <DataGridTextColumn Header="Yanıt tarihi" Binding="{Binding DateLabel}" Width="150"/>
+  </DataGrid.Columns></DataGrid>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0"><Button Content="Önceki" Style="{StaticResource SecondaryButton}" Command="{Binding PreviousSurveyPageCommand}"/><Button Content="Sonraki" Style="{StaticResource SecondaryButton}" Command="{Binding NextSurveyPageCommand}" Margin="8,0,0,0"/></StackPanel>
+ </StackPanel></Border>
+</UserControl>

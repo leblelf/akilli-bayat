@@ -45,6 +45,13 @@ const contentItemSchema = new mongoose.Schema({
     default: 'all',
   },
   details: { type: mongoose.Schema.Types.Mixed, default: {} },
+  source: {
+    provider: String,
+    url: String,
+    fetchedAt: Date,
+    fingerprint: String,
+    localOverride: { type: Boolean, default: false },
+  },
   viewCount: { type: Number, default: 0, min: 0 },
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
@@ -52,7 +59,9 @@ const contentItemSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 contentItemSchema.index({ type: 1, status: 1, publishAt: -1 });
+contentItemSchema.index({ status: 1, publishAt: -1, deletedAt: 1 });
 contentItemSchema.index({ title: 'text', summary: 'text', body: 'text' });
+contentItemSchema.index({ 'source.url': 1 }, { unique: true, partialFilterExpression: { 'source.url': { $type: 'string' } } });
 contentItemSchema.index({ location: '2dsphere' }, { sparse: true });
 
 export const ContentItem = mongoose.model('ContentItem', contentItemSchema);

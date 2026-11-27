@@ -8,6 +8,12 @@ public sealed partial class NavigationItem : ObservableObject
     public required string Key { get; init; }
     public required string Label { get; init; }
     public required string Icon { get; init; }
+    public string QuickLabel => Key switch
+    {
+        "neighborhoods" => "Mahalleler", "workspace-requests" => "Başvurular",
+        "workspace-map" => "Harita", "workspace-tasks" => "Görevler",
+        "workspace-inbox" => "Bildirimler", _ => Label
+    };
     [ObservableProperty] private bool isActive;
 }
 

@@ -1,0 +1,42 @@
+AKILLI BAYAT — VATANDAS MOBIL SUNUMU
+Surum: 1.0.0-demo | 17 Kasim 2026
+
+BILGISAYAR
+02_Bilgisayar klasorundeki BayatMobilSunum.exe dosyasini acin.
+Telefon gorunumu tarayicida acilir. CMD penceresi acilmaz.
+Windows x64; Node.js veya .NET kurulumu gerektirmez.
+Klasoru baska bilgisayara tasirken web klasorunu exe ile birlikte tutun.
+Kapatmak icin Windows bildirim alanindaki sunum simgesine sag tiklayin.
+
+ANDROID
+01_Android klasorundeki APK'yi Android 8.0+ telefonunuza aktarip kurun.
+Akilli Bayat Demo simgesini acin. Internet olmadan sunum yapabilirsiniz.
+Gercek cihaz testi icin once kamera / galeri / geri dugmesini deneyin.
+
+GIRIS
+"Demo hesabiyla kesfet" dugmesine basin.
+E-posta: sunum@bayat.demo
+Sifre: BayatDemo2026!
+Bu herkese acik demo hesabidir, yonetici girisiniz degildir.
+
+SUNUM
+Talep olustur -> fotografa ve ornek konuma yer ver -> gonder -> takip et.
+Detayda "Ornek sureci ilerlet" ile asamalari goster; tamamlaninca puan ver.
+Bildirim, anket, etkinlik plani, favori ve profil duzenleme akisini deneyin.
+Ustteki Sifirla dugmesi yalniz yerel demo verilerini sifirlar.
+
+ONEMLI
+Veriler kurgusaldir. Gercek kisi, eczane nobeti, acil toplanma alani,
+resmi randevu veya gercek tahsilat degildir. Kart bilgisi girmeyin.
+Telefon, bilgisayar ve yonetici uygulamasi arasinda demo senkronizasyonu yoktur.
+Mevcut yonetici uygulamaniza ve veritabanina dokunulmaz.
+Canliya gecis yalniz sunucu adresinden ibaret degildir; kontrol listesini okuyun.
+
+03_Kilavuzlar: Turkce kullanim, canliya gecis ve test ozeti.
+04_Ekranlar: Mobil acik/koyu tema ve bilgisayar sunumu.
+05_Kaynak: Mevcut mobil projenin guncel ek kaynak paketi.
+06_Test_Kanitlari: Otomatik testler, Android lint ve derleme kayitlari.
+
+Bu bilgisayarda Android telefon bagli olmadigi icin fiziksel cihaz kabul testi
+yapilmadi. APK derlemesi, lint ve imza kontrolu basarili; telefon uzerindeki
+gercek kamera/dosya davranisi sunumdan once kontrol edilmelidir.

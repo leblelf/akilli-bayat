@@ -1,5 +1,9 @@
 # Akıllı Bayat — GitHub üzerinden uygulama güncelleme
 
+## 2.6.0 güvenlik ve teslim notu
+
+Bu teknik teslim GitHub'a yayımlanmadı ve installer dijital imzalı değildir. Otomatik güncelleme için **zorunlu SHA-256 özeti, geçerli Authenticode imzası/zinciri ve kurum tarafından ayrı kanaldan tanımlanmış `AKILLI_BAYAT_UPDATE_SIGNER_SHA256` sertifika pini** gerekir. Bunlar olmadan uygulama kurulumu reddeder. Güvenlik denetimleri kaldırılarak veya kapatılarak yayın yapılmamalıdır. Güncel kurulum/test/geri dönüş adımları `docs/DEPLOYMENT_GUIDE.md` içindedir. Aşağıdaki yayın adımları ancak bu ön koşullar tamamlandığında uygulanır.
+
 Windows uygulaması güncellemeleri doğrudan aşağıdaki deponun **Releases**
 bölümünden denetler:
 
@@ -29,5 +33,5 @@ açılır. Oturum ve "Beni Hatırla" bilgileri korunur.
 - `AkilliBayatAdminSetup.exe`
 
 Sürüm etiketi ile uygulama sürümü aynı olmalıdır. GitHub Release varlığının
-sağladığı SHA-256 özeti mevcutsa uygulama indirme sonrasında bu özeti otomatik
-doğrular.
+SHA-256 özeti zorunludur. Uygulama indirmeden sonra bu özeti ve güvenilir
+yayıncı imzasını doğrular; doğrulama eksikse kuruluma geçmez.

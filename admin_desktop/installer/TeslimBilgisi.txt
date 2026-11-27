@@ -1,0 +1,19 @@
+AKILLI BAYAT YONETIM 2.6.0 - TEKNIK TESLIM
+
+Bu paket Windows x64 yonetim istemcisidir. .NET calisma zamani pakete dahildir.
+MongoDB, sunucu anahtarlari, ortak kullanici parolasi veya gercek vatandas verisi icermez.
+
+Kurulumdan sonra kurumun HTTPS API adresi "Sunucu baglanti ayarlari" ekranindan girilir.
+Merkezi sunucu henuz kurulmamissa giris ve kayit islemleri kullanilamaz.
+Ilk yetkili hesabi sunucu sorumlusu olusturmalidir; varsayilan sifre yoktur.
+
+Uygulama ici harita icin Microsoft Edge WebView2 ve internet baglantisi gerekir.
+Eksikse uygulamadaki dis tarayicida harita acma secenegi kullanilabilir.
+
+Bu teknik teslim paketi dijital olarak imzalanmamistir. Kurumsal kod imzalama,
+gercek ortam kabul testleri ve canli sunucu yapilandirmasi tamamlanmadan
+uretim onayi verilmis sayilmaz. Windows guvenlik kontrollerini kapatmayin.
+
+Mevcut kurulum ayni uygulama kimligiyle yerinde guncellenir.
+Oturum dosyalari ve veritabani bu kurulum tarafindan silinmez.
+Oturumun devam etmesi sunucunun guvenlik politikasina da baglidir.

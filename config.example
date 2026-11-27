@@ -1,0 +1,4 @@
+{
+  "AKILLI_BAYAT_API_URL": "https://api.municipality.example.invalid/api/v1/",
+  "AKILLI_BAYAT_UPDATE_SIGNER_SHA256": "<KURUMUN_GUVENILIR_YAYINCI_SERTIFIKA_SHA256_DEGERI>"
+}

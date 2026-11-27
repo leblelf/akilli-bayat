@@ -30,7 +30,7 @@ public sealed class StringEqualsToVisibilityConverter : IValueConverter
 
 public sealed class SidebarWidthConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is true ? 78d : 260d;
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is true ? 78d : 236d;
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 

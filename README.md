@@ -1,141 +1,76 @@
-# Akıllı Bayat
+# Akıllı Bayat Belediyesi Yönetim Sistemi
+
+Windows personel uygulaması, ayrı vatandaş mobil istemcisi ve ortak API. Mevcut belediye tasarımı, logo ve ürün ayrımı korunur.
+
+**2.11.0 kabul adayı — 26 Kasım 2026.** Yerel demo gerçek MongoDB, oturum, yetki ve iş akışı kullanır. Gerçek üretim onayı değildir. Güncel kabul ve açık maddeler: [tamamlanma raporu](docs/PROJECT_COMPLETION_REPORT.md), [proje durumu](PROJECT_STATUS.md).
+
+## Ürün ve mimari
+
+| Katman | Teknoloji | Sorumluluk |
+| --- | --- | --- |
+| Personel | C# / WPF, .NET 10, WebView2 | Windows yönetim paneli; MongoDB'ye doğrudan erişmez |
+| Vatandaş | JavaScript PWA + ayrı Android sunum kabuğu | Başvuru, randevu, içerik, anket ve kişisel işlemler |
+| Ortak API | Node.js 24, Express 5, Mongoose 8 | Kimlik, izin, kapsam, doğrulama, veri ve denetim |
+| Veri | MongoDB, özel dosya alanı | Kayıtlar, ilişkiler, indeksler ve karantinalı ekler |
 
 ```text
-mobile_app/      Vatandaş istemcisi (mantıksal ürün adı: mobile_citizen)
-admin_desktop/   Windows yönetim istemcisi (mantıksal ürün adı: admin_windows)
-backend/         Her iki istemcinin kullandığı Express/MongoDB REST API
+admin_desktop/       Windows personel uygulaması
+mobile_app/          Vatandaş PWA
+mobile_android/      Android sunum kabuğu
+backend/src/         API, modeller ve sürümlü migration
+backend/test/        İzole gerçek veritabanı testleri
+demo/               İzole yerel sunum başlatıcısı ve anonim seed
+verification/       Masaüstü/mobil kabul ve görsel kontroller
+delivery/           Paketleme ve kurulum araçları
+docs/               Mimari, kullanım, kabul ve üretime geçiş
 ```
 
-İstemciler MongoDB'ye doğrudan bağlanmaz.
+## Başlıca işlevler
 
-## Backend
+- Rol ve kayıt kapsamlı giriş; ilk parola değişimi, beni hatırla, MFA ve oturum iptali.
+- Talepler, başvurular, gelen/giden evrak, görev, atama ve sıralı müdür onayı.
+- Personel, vatandaş, müdürlük, mahalle/sokak, içerik ve anket yönetimi.
+- Genel arama; işlem kayıtlarında sunucu filtre/sıralama/sayfalama; personel/vatandaş dizininde sunucu arama/durum/sıralama/sayfalama.
+- Gerçek rapor/CSV, denetim izi, özel dosya yükleme, tarama ve yetkili indirme.
+- Harita kümeleme/yoğunluk/alanlar, uygulama içi bildirim kutusu.
+- Koyu/açık tema, gruplu menüler ve uyarlanabilir masaüstü yerleşimi.
+
+## Yerel demo
+
+Windows x64; Node.js 24 ve MongoDB Server kurulu olmalıdır. WPF dağıtımında .NET çalışma zamanı dahildir. Harita için WebView2 ve internet gerekir.
+
+```powershell
+npm.cmd --prefix backend ci
+node demo/run-demo.mjs
+```
+
+Bu komut yalnız API/demoyu başlatır. Paketli Windows sürümünde **AkilliBayatDemo.exe** masaüstünü de açar; konsol penceresi göstermez. Kaynaktan WPF derlemek için .NET 10 SDK gerekir.
+
+Demo API: `http://127.0.0.1:4100/api/v1/`. Demo MongoDB: yalnız loopback, port 47117, `akilli_bayat_demo_v270`. Gerçek kurum ayarları okunmaz; üretime fallback yapılmaz.
+
+Hesaplar ilk kurulumda kriptografik rastgele parolayla oluşturulur. Parolalar yalnız yerel, erişimi kısıtlı `demo/.runtime/demo-accounts.json` içindedir; **GitHub'da ortak parola yoktur**. Yeni kurumsal demo hesapları ilk girişte parola değiştirir. Güncelleme var olan hesapları sıfırlamaz. [Demo rehberi](docs/DEMO_GUIDE.md).
+
+## Geliştirme / veritabanı / test
+
+`backend/.env.example` şablonunu mevcut ayarları ezmeden kullanın; sırları kendiniz üretin. Development ve staging için ayrı DB, servis hesabı ve dosya kökü ayarlayın.
 
 ```powershell
 cd backend
-Copy-Item .env.example .env
-npm.cmd install
-npm.cmd run dev
-```
-
-Yerel MongoDB varsayılan adresi:
-`mongodb://127.0.0.1:27017/akilli_bayat`
-
-Ortam şablonları `.env.development`, `.env.staging` ve `.env.production`
-dosyalarında bulunur; gerçek anahtarlar Git'e eklenmemelidir.
-
-### Kimlik doğrulama ayrımı
-
-- `POST /api/auth/citizen/register`
-- `POST /api/auth/citizen/login`
-- `POST /api/auth/admin/login`
-- `POST /api/auth/refresh-token`
-- `POST /api/auth/logout`
-- `GET /api/auth/me`
-- `POST /api/admin/users` — yalnızca `superAdmin`
-
-Admin rolleri: `superAdmin`, `president`, `vicePresident`, `manager`, `staff`,
-`mukhtar`. Vatandaş rolü `citizen` olarak ayrıdır ve admin oturumu açamaz.
-
-İlk süper admin kurulumu için kök dizindeki `ILK_YONETICI_KURULUMU.txt`
-belgesini izleyin. Süper admin Windows uygulamasındaki “Personel” ve
-“Müdürlükler” ekranlarından hesap, rol ve birim atamalarını yönetebilir.
-
-Diğer hazır API'ler:
-
-- `/api/profile`
-- `/api/requests`
-- `/api/requests/my`
-- `/api/requests/tracking/:trackingNumber`
-- `/api/requests/:id`
-- `/api/requests/:id/rating`
-- `/api/public/home`
-- `/api/public/content`
-- `/api/citizen/preferences`
-- `/api/citizen/favorites`
-- `/api/citizen/notifications`
-- `/api/citizen/surveys/:id/respond`
-- `/api/admin/dashboard`
-- `/api/admin/requests`
-- `/api/admin/users`
-- `/api/admin/staff`
-- `/api/admin/departments`
-- `/api/admin/content`
-- `/api/admin/notifications`
-- `/api/admin/citizens`
-- `/api/admin/reports/summary`
-- `/api/admin/audit-logs`
-
-## Vatandaş uygulaması
-
-```powershell
-cd mobile_app
-npx.cmd serve .
-```
-
-Duyurular, haberler, etkinlikler, hizmetler ve genel içerikler girişsiz
-görülebilir. Talep, takip, kişisel bildirim ve profil ekranları oturum gerektirir. Giriş
-gerektiren bir ekran açıldığında mevcut tasarım içindeki giriş ekranına
-yönlendirme yapılır.
-
-> Mevcut çalışan vatandaş istemcisi PWA teknolojisindedir. Android AAB ve iOS
-> IPA dağıtımı için sonraki paketleme aşamasında Capacitor veya kontrollü Flutter
-> geçişi gerekir; vatandaş ve admin ürün sınırları buna göre korunmuştur.
-
-## Bağlanan iş akışları
-
-- Vatandaş kayıt/giriş/oturum yenileme/çıkış ve profil güncelleme
-- Talep oluşturma, çevrimdışı kuyruk, geçmiş, takip, iptal ve değerlendirme API'leri
-- Kamu duyuru, haber, etkinlik, acil durum, tarım, eczane ve hizmet içerikleri
-- Bildirim tercihleri, favoriler, cihaz kaydı ve anket katılımı
-- Admin talep atama, durum/öncelik, iç not ve vatandaşa mesaj
-- Admin içerik CRUD, yayın/taslak akışı ve hedefli/kritik bildirim planlama
-- Rol bazlı personel/müdürlük yönetimi, rapor özeti ve Audit Log
-
-## Windows admin
-
-Geliştirme:
-
-```powershell
-cd admin_desktop
-$env:AKILLI_BAYAT_API_URL="http://localhost:4000/api/"
-dotnet run
-```
-
-Release:
-
-```powershell
-cd admin_desktop
-.\publish.ps1
-```
-
-Hazır x64 çıktı: `admin_desktop/publish/AkilliBayatAdmin.exe`
-
-Kurulum paketi için `installer/AkilliBayatAdmin.iss` dosyasını Inno Setup ile
-derleyin. Çıktı adı `AkilliBayatAdminSetup.exe` olur. Üretim dağıtımında EXE ve
-kurulum paketi belediyenin kod imzalama sertifikasıyla imzalanmalıdır.
-
-Admin tokenları `%LOCALAPPDATA%\AkilliBayatAdmin` altında Windows DPAPI ile
-mevcut kullanıcı hesabına bağlı olarak şifrelenir.
-
-## Test ve doğrulama
-
-```powershell
-cd backend
+npm.cmd ci
+npm.cmd run db:migrate:preview
+# Yedek ve staging kontrolünden sonra:
+$env:CONFIRM_DATABASE_MIGRATION='yes'
+npm.cmd run db:migrate
 npm.cmd test
-npm.cmd run check
-
-cd ..\admin_desktop
-dotnet build -c Release
+npm.cmd run test:desktop
 ```
 
-## Harici yapılandırma gerekenler
+Yedek geri yükleme testi için resmî MongoDB Database Tools dizinini `MONGODB_TOOLS_DIRECTORY` olarak verin. Bu araç yoksa test atlanır; atlanan test başarı sayılmaz. [DB kurulumu](docs/DATABASE_SETUP.md), [yedek ve geri yükleme](docs/DATABASE_BACKUP_RESTORE.md).
 
-- MongoDB Atlas veya üretim MongoDB kümesi
-- Firebase projesi ve Firebase Admin servis hesabı
-- APNs/FCM mobil bildirim anahtarları
-- E-posta doğrulama ve şifre sıfırlama sağlayıcısı
-- SMS sağlayıcısı
-- S3, Cloudinary veya Firebase Storage
-- HTTPS alan adı ve üretim CORS adresleri
-- Apple Developer ve Google Play Console hesapları
-- Windows Authenticode kod imzalama sertifikası
+## Teslim ve güvenlik
+
+[Rol matrisi](docs/ROLE_PERMISSION_MATRIX.md) · [güvenlik denetimi](docs/SECURITY_AUDIT.md) · [işlev testleri](docs/FUNCTIONAL_TEST_REPORT.md) · [kurulum](docs/DEPLOYMENT_GUIDE.md) · [kullanım](docs/USER_MANUAL.md) · [canlıya geçiş](docs/PRODUCTION_READINESS.md).
+
+Gerçek anahtarlar, kişisel kayıtlar, yüklenen belgeler, yedekler ve oturumlar kaynak paketinde bulunmaz. SHA-256 dosya bütünlüğü, yayıncı imzası değildir. İmzalı otomatik güncelleme için kurumsal kod imzalama sertifikası gerekir. SMS/e-posta/push sağlayıcı yapılandırılmamışken harici teslim edilmiş gibi gösterilmez.
+
+Temiz Windows testi için ikinci cihaz/sanal makine yoktur; kullanıcı onayıyla mevcut bilgisayarda kabul yapılır. Bağımsız güvenlik ve kurum kabulü ayrı süreçlerdir. Önceki raporlar [arşivde](docs/archive/) korunur.

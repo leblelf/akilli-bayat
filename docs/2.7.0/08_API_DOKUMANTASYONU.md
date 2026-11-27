@@ -1,0 +1,20 @@
+# Yeni API yüzeyi
+
+Temel yol /api/v1. Yönetim uçları Bearer erişim belirteci, etkin oturum, rol, izin ve nesne kapsamı denetler. Kullanıcıdan gelen role/permissions alanı güven kaynağı değildir.
+
+- POST /auth/reauthenticate — {password}; kritik işlem için 5 dakikalık yeniden doğrulama.
+- GET /admin/operations/records — kind,status,search,department,assignedStaff,from,to,page,limit,sort. limit≤100.
+- GET /admin/operations/options — izinli seçimler; telefon/e-posta içermeyen isim listeleri.
+- POST /admin/operations/records — tür, başlık, açıklama, müdürlük, türe özgü details.
+- GET/PATCH /admin/operations/records/:id — düzenlemede revision zorunlu.
+- POST /admin/operations/records/:id/actions — action,revision,note; submit için approvers[], assign için department/assignedStaff.
+- GET /admin/operations/summary — gerçek MongoDB toplulaştırmaları.
+- GET /admin/operations/export.csv — rapor dışa aktarma izni; CSV formül enjeksiyonu kaçışı.
+- GET/POST /admin/operations/records/:id/attachments — çok parçalı file; en fazla 10 ek.
+- GET /files/:id/download — yalnız temiz taranmış, kapsam içi ek.
+- GET/PUT /admin/role-policies[/role] — yalnız sistem yöneticisi; değişiklikte reason,confirmed,permissions.
+- GET /admin/field-map — kapsam içi konumlar, toplam, truncated, regions. Üst sınır 5.000.
+- POST /admin/field-map/regions — name ve kapalı [boylam,enlem] koordinat dizisi.
+- DELETE /admin/field-map/regions/:id — yumuşak arşivleme.
+
+403 yetki/yeniden doğrulama, 404 erişilemeyen kayıt, 409 revizyon/durum çatışması, 423 karantina. İstemci hata mesajları Türkçedir. Mevcut API için kaynak rotaları ve önceki dokümantasyon geçerlidir.

@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {before,after,test} from 'node:test';
+import crypto from 'node:crypto';
+import {MongoMemoryServer} from 'mongodb-memory-server';
+import request from 'supertest';
+Object.assign(process.env,{NODE_ENV:'test',DOTENV_CONFIG_PATH:'__isolated_no_env__',JWT_ACCESS_SECRET:'address-survey-isolated-access-secret-123456',JWT_REFRESH_SECRET:'address-survey-isolated-refresh-secret-123456',MFA_REQUIRED_ROLES:'',TRUSTED_PROXY_IPS:'',TRUST_PROXY:'0'});
+let mongo,db,api,User,Neighborhood,SurveyResponse,ContentItem,admin,staff,citizens,neighborhood,survey;
+const auth=(call,token)=>call.set('Authorization','Bearer '+token);
+before(async()=>{
+  mongo=await MongoMemoryServer.create();process.env.MONGODB_URI=mongo.getUri();db=await import('../src/config/database.js');await db.connectDatabase();
+  api=request((await import('../src/app.js')).app);({User}=await import('../src/models/user.js'));({Neighborhood}=await import('../src/models/neighborhood.js'));({SurveyResponse}=await import('../src/models/survey-response.js'));({ContentItem}=await import('../src/models/content-item.js'));
+  const password='IsolatedSurvey123!';const hash=await User.hashPassword(password);
+  const create=async(role,index)=>{const user=await User.create({firstName:'Deneme',lastName:'Katılımcı '+index,email:`survey-${index}@example.com`,passwordHash:hash,role,neighborhood:index===2?'Diğer':'Merkez'});const login=await api.post('/api/v1/auth/'+(role==='citizen'?'citizen':'admin')+'/login').send({identifier:user.email,password});assert.equal(login.status,200);return {user,token:login.body.data.accessToken};};
+  admin=await create('superAdmin','admin');staff=await create('staff','staff');citizens=await Promise.all([0,1,2].map(i=>create('citizen',i)));
+  neighborhood=await Neighborhood.create({name:'Merkez',streets:[{name:'Test Sokak',isActive:true},{name:'Kapalı Sokak',isActive:false}]});
+  await Neighborhood.create({name:'Pasif Mahalle',isActive:false,streets:[{name:'Gizli Sokak'}]});
+  survey=await ContentItem.create({type:'survey',title:'Hizmet önceliği anketi',status:'published',publishAt:new Date(Date.now()-1000),targetAudience:'all',createdBy:admin.user._id,details:{question:'Önceliğiniz?',options:['Yol','Park']}});
+});
+after(async()=>{await db?.disconnectDatabase();await mongo?.stop();});
+test('public catalog includes only active addresses and no private source metadata',async()=>{const r=await api.get('/api/v1/public/addresses');assert.equal(r.status,200);assert.equal(r.body.data.length,1);assert.deepEqual(r.body.data[0].streets.map(s=>s.name),['Test Sokak']);assert.deepEqual(Object.keys(r.body.data[0]).sort(),['_id','name','streets']);});
+test('request persists selected neighborhood/street and rejects mismatched or inactive selections',async()=>{
+  const payload={clientRequestId:crypto.randomUUID(),category:'roadDamage',title:'Adresli yol başvurusu',description:'Seçilen sokakta bakım talep ediyorum.',neighborhood:'Merkez',street:'Test Sokak',neighborhoodId:String(neighborhood._id),streetId:String(neighborhood.streets[0]._id),address:'Test Sokak, No 1',latitude:40.642577,longitude:34.258556};
+  const r=await auth(api.post('/api/v1/requests'),citizens[0].token).send(payload);assert.equal(r.status,201);assert.equal(r.body.data.street,'Test Sokak');assert.equal(r.body.data.streetId,payload.streetId);
+  for(const patch of [{street:'Yanlış Sokak'},{streetId:String(neighborhood.streets[1]._id),street:'Kapalı Sokak'},{neighborhood:'Başka Mahalle'}])assert.equal((await auth(api.post('/api/v1/requests'),citizens[0].token).send({...payload,...patch,clientRequestId:crypto.randomUUID()})).status,400);
+});
+test('survey rejects invented choices, unknown and duplicate questions before persisting',async()=>{for(const answers of [[{questionId:'question',value:'Uydurma'}],[{questionId:'unknown',value:'Yol'}],[{questionId:'question',value:'Yol'},{questionId:'question',value:'Park'}],[{questionId:'question',value:['Yol','Park']}]]){const r=await auth(api.post(`/api/v1/citizen/surveys/${survey.id}/respond`),citizens[0].token).send({answers});assert.equal(r.status,400);}assert.equal(await SurveyResponse.countDocuments(),0);});
+test('real responses produce percentages and named paginated answers; duplicate votes fail',async()=>{
+  for(let i=0;i<3;i++){const r=await auth(api.post(`/api/v1/citizen/surveys/${survey.id}/respond`),citizens[i].token).send({answers:[{questionId:'question',value:i===2?'Park':'Yol'}]});assert.equal(r.status,201);}
+  assert.equal((await auth(api.post(`/api/v1/citizen/surveys/${survey.id}/respond`),citizens[0].token).send({answers:[{questionId:'question',value:'Park'}]})).status,409);
+  const r=await auth(api.get(`/api/v1/admin/content/${survey.id}/survey-results?limit=2`),admin.token);assert.equal(r.status,200);assert.equal(r.body.data.participants,3);assert.equal(r.body.data.responses.length,2);assert.equal(r.body.data.pages,2);assert.deepEqual(r.body.data.questions[0].options.map(o=>o.percentage),[66.67,33.33]);assert.match(r.body.data.responses[0].answerText,/Önceliğiniz/);assert.ok(r.body.data.responses.every(p=>p.citizenName.startsWith('Deneme')));assert.ok(!JSON.stringify(r.body.data).includes('@example.com'));
+});
+test('filters recalculate denominator, empty result has zero percentages',async()=>{const base=`/api/v1/admin/content/${survey.id}/survey-results`;let r=await auth(api.get(base+'?neighborhood=Merkez'),admin.token);assert.equal(r.body.data.participants,2);assert.equal(r.body.data.questions[0].options[0].percentage,100);r=await auth(api.get(base+'?search=Katılımcı%202'),admin.token);assert.equal(r.body.data.participants,1);assert.equal(r.body.data.questions[0].options[1].percentage,100);r=await auth(api.get(base+'?search=Bulunmayan'),admin.token);assert.equal(r.body.data.participants,0);assert.deepEqual(r.body.data.questions[0].options.map(o=>o.percentage),[0,0]);});
+test('citizen, unauthenticated caller and staff cannot read identified survey results',async()=>{const path=`/api/v1/admin/content/${survey.id}/survey-results`;assert.equal((await api.get(path)).status,401);for(const token of [citizens[0].token,staff.token])assert.equal((await auth(api.get(path),token)).status,403);});
+test('answered surveys cannot change options, preserving historical percentages',async()=>{const r=await auth(api.patch(`/api/v1/admin/content/${survey.id}`),admin.token).send({details:{question:'Önceliğiniz?',options:['Başka','Park']}});assert.equal(r.status,409);});
+test('legacy invalid answers remain visible but do not inflate percentages',async()=>{await SurveyResponse.create({survey:survey._id,citizen:admin.user._id,answers:[{questionId:'question',value:'Eski geçersiz seçenek'}]});const r=await auth(api.get(`/api/v1/admin/content/${survey.id}/survey-results`),admin.token);assert.equal(r.body.data.participants,4);assert.equal(r.body.data.questions[0].answeredCount,3);assert.equal(r.body.data.questions[0].invalidCount,1);assert.deepEqual(r.body.data.questions[0].options.map(o=>o.percentage),[66.67,33.33]);});

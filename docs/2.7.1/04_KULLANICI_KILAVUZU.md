@@ -1,0 +1,23 @@
+# Kullanıcı kılavuzu
+
+Girişte Beni Hatırla, bu API ortamına özel oturumu saklar. Kullanıcı çıkış yapabilir; sunucunun süre, iptal ve güvenlik politikaları yine geçerlidir. Tema değişikliği bildirimi yaklaşık 2 saniyede kaybolur.
+
+## Evrak ve işler
+Sol menü: Vatandaş Başvuruları, Gelen Evrak, Giden Evrak, İş Görevleri ve Hizmet Kayıtları. Yeni Kayıt düğmesi modüle özgü alanları açar. Taslak/reddedilmiş kayıt düzenlenebilir. Liste sunucuda aranır, sıralanır ve sayfalanır. Sağ panel açıklamayı, durumunu, eklerini ve geçmişini gösterir.
+
+Görevlendir: müdürlük ve o müdürlüğün personelini seçin. İşi Başlat yalnız atanmış personele açıktır. Onaya Gönder ile onaycı sırasını seçin. Sıradaki onaycı Onayla/Reddet işlemi yapar; güncel parola gerekir. Ret gerekçesi zorunludur. Son onay tamamlandı durumuna geçirir. Eski revizyonla değişiklik yapılırsa listeyi yenileyin.
+
+JPG, PNG ve PDF eklenebilir. Tarama bekleyen dosyayı indirme engellenir; bu hata değil güvenlik kuralıdır. Kapalı/onaydaki kaydın eklerini değiştiremezsiniz. Yetkili sistem yöneticisi kayıt arşivleyebilir.
+
+## Saha haritası
+Durum, kategori, mahalle ve kritik filtresi; küme/işaretçi/yoğunluk görünümleri vardır. İşaretçi talep detayına götürür. Sistem yöneticisi çalışma alanı çizebilir ve arşivleyebilir. Bu çizimler resmî mahalle sınırı değildir. Eski Google Maps ekranında mahalle/sokak araması kullanılabilir.
+
+Alan kenarları kesişemez, üst üste binemez veya kendisine değemez. Tekrarlanan köşe, açık çizgi ve sıfır alan reddedilir. Hata mesajına göre alanı yeniden çizin. Haritadan çıkışta önceki işaretçiler temizlenir.
+
+## Bildirimlerim
+Üstteki zil veya sol menüde Bildirimlerim kişisel kutunuzu açar. Yenile ile güncel kayıtları alın; Yalnız okunmamışlar filtresi ve Önceki/Sonraki düğmeleri kullanılabilir. Okundu İşaretle yalnız kendi kaydınızı, Bu sayfayı okundu işaretle yalnız görünen sayfadaki okunmamışları işler. Okunma bilgisi başka oturumda da korunur. İlgili Kayda Git erişim hakkınız devam ediyorsa işi/talebi açar.
+
+Zil sayısı girişte ve kutu yenilendiğinde güncellenir; gerçek zamanlı push değildir. Planlanmış mesaj zamanı geldiğinde kutu yenilemesinde görünür. SMS/e-posta/dış push teslimatına ilişkin başarı iddiası yoktur. Bildirim Merkezi ise yetkili kullanıcıların gönderim hazırladığı ayrı ekrandır.
+
+## Başkan yardımcısının müdürlükleri
+Sistem yöneticisi Personeller ekranında Başkan Yardımcısı rolünü seçince Sorumlu müdürlükler açılır. En az bir etkin birim işaretleyin; birden fazla seçebilirsiniz. Kaydedilen seçimler tekrar açıldığında korunur. Yetki değişikliği ilgili kişinin mevcut oturumlarını sonlandırır; yeniden giriş gerekir.

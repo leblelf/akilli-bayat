@@ -1,0 +1,3 @@
+[
+  { "collection": "mapregions", "indexes": [{ "key": { "deletedAt": 1 }, "background": true }] }
+]

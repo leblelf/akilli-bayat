@@ -1,0 +1,1191 @@
+{
+  "version": 1,
+  "sourceUrl": "https://online.corumbayat.bel.tr/ebelediye/pages/querying/caddeSokakRayic.xhtml",
+  "sourceLabel": "Bayat Belediyesi e-Belediye Cadde/Sokak Rayiç Listesi",
+  "fetchedAt": "2026-10-27T21:42:37.725Z",
+  "note": "İlçe merkeziyle sınırlıdır. Rayiç listesinde eski adlar ve mevki kayıtları da bulunabilir; güncel numarataj onayı yerine geçmez.",
+  "neighborhoods": [
+    {
+      "name": "Dere Mahallesi",
+      "sourceName": "DERE MAHALLESİ",
+      "streets": [
+        {
+          "name": "ASLAN SOK."
+        },
+        {
+          "name": "ASLANTAŞ"
+        },
+        {
+          "name": "BAYRAMOĞLU SOK."
+        },
+        {
+          "name": "BOĞAZİÇİ CADDESİ"
+        },
+        {
+          "name": "DEĞİRMENCİLER SOK."
+        },
+        {
+          "name": "EMİRBEY CADDESİ"
+        },
+        {
+          "name": "İBRAHİM ÇAYIRI"
+        },
+        {
+          "name": "KALEDİBİ"
+        },
+        {
+          "name": "KAYAARDI"
+        },
+        {
+          "name": "KAYALIK"
+        },
+        {
+          "name": "KILIÇ SOK."
+        },
+        {
+          "name": "KOVA DERE SOK."
+        },
+        {
+          "name": "KÜYÜK"
+        },
+        {
+          "name": "MEŞELİ SOK."
+        },
+        {
+          "name": "NAMIK KEMAL CAD."
+        },
+        {
+          "name": "ÖZALP CAD."
+        },
+        {
+          "name": "SANCAK"
+        },
+        {
+          "name": "ZİYA GÖKALP CAD."
+        },
+        {
+          "name": "zxSOKAK"
+        }
+      ]
+    },
+    {
+      "name": "Kayabaşı Mahallesi",
+      "sourceName": "KAYABAŞI MAHALLESİ",
+      "streets": [
+        {
+          "name": "BAHÇIVAN"
+        },
+        {
+          "name": "BEKÇİ KAŞI"
+        },
+        {
+          "name": "BEREKET"
+        },
+        {
+          "name": "BOĞAZİÇİ CADDESİ"
+        },
+        {
+          "name": "BOSTANCI KÜMESİ"
+        },
+        {
+          "name": "CAN"
+        },
+        {
+          "name": "CEVİZ"
+        },
+        {
+          "name": "CEYLAN SOK."
+        },
+        {
+          "name": "CUMA ÖNÜ"
+        },
+        {
+          "name": "ÇAY BAHÇE"
+        },
+        {
+          "name": "ÇELEBİ SOK."
+        },
+        {
+          "name": "ÇIKMAZ SOK."
+        },
+        {
+          "name": "DOYRAN SOKAK"
+        },
+        {
+          "name": "GÜNGÖR"
+        },
+        {
+          "name": "HACİLİN SIKLIK"
+        },
+        {
+          "name": "HASAN ÇELEBİ"
+        },
+        {
+          "name": "HONEZ"
+        },
+        {
+          "name": "ILICA"
+        },
+        {
+          "name": "KAMİL KARAMAN CADDESİ"
+        },
+        {
+          "name": "KAMİLLER KÜMESİ"
+        },
+        {
+          "name": "KARABALÇIK"
+        },
+        {
+          "name": "KAYAARDI CADDESİ"
+        },
+        {
+          "name": "KEPEZ"
+        },
+        {
+          "name": "KOVADERE"
+        },
+        {
+          "name": "KÖRKENDİ"
+        },
+        {
+          "name": "KÖRÜK SOK."
+        },
+        {
+          "name": "KUZKAYA"
+        },
+        {
+          "name": "MEŞELİ"
+        },
+        {
+          "name": "ÖLMEZ SOK."
+        },
+        {
+          "name": "SARILAR SOK."
+        },
+        {
+          "name": "ŞİMŞEKLER"
+        },
+        {
+          "name": "TAHTALI"
+        },
+        {
+          "name": "TOSYA CAD."
+        },
+        {
+          "name": "YAĞCILAR SOK."
+        },
+        {
+          "name": "YANGIN SOK."
+        },
+        {
+          "name": "YILDIRIM SOK."
+        },
+        {
+          "name": "ZİYA GÖKALP CAD."
+        },
+        {
+          "name": "zxSOKAK"
+        }
+      ]
+    },
+    {
+      "name": "Tepebayat Mahallesi",
+      "sourceName": "TEPEBAYAT MAHALLESİ",
+      "streets": [
+        {
+          "name": "15 TEMMUZ DEMOKRASİ ŞEHİTLERİ"
+        },
+        {
+          "name": "ACI"
+        },
+        {
+          "name": "AHMET YESEVİ"
+        },
+        {
+          "name": "ALPARSLAN SOK."
+        },
+        {
+          "name": "ARAPKIRI"
+        },
+        {
+          "name": "ASMA SOKAK"
+        },
+        {
+          "name": "AYASOFYA SOKAK"
+        },
+        {
+          "name": "BARAKKIRI"
+        },
+        {
+          "name": "BELKUYU"
+        },
+        {
+          "name": "BOGAZ TARLA"
+        },
+        {
+          "name": "BOĞAZ AĞZI"
+        },
+        {
+          "name": "BOSNA"
+        },
+        {
+          "name": "BÖCÜ KIRI"
+        },
+        {
+          "name": "BÜK"
+        },
+        {
+          "name": "CAMİİ"
+        },
+        {
+          "name": "ÇAKIR"
+        },
+        {
+          "name": "ÇAKIRLAR SOK."
+        },
+        {
+          "name": "ÇEŞME SOK."
+        },
+        {
+          "name": "ÇİĞDEMLİK"
+        },
+        {
+          "name": "DAM ÖNÜ"
+        },
+        {
+          "name": "DİKİLİ TAŞ"
+        },
+        {
+          "name": "DOĞAN"
+        },
+        {
+          "name": "DÖĞMECİ OĞLU"
+        },
+        {
+          "name": "ENVER ÜNLÜ"
+        },
+        {
+          "name": "ERTUĞRULGAZİ SOK."
+        },
+        {
+          "name": "FA"
+        },
+        {
+          "name": "FATİH CAD."
+        },
+        {
+          "name": "FETİH"
+        },
+        {
+          "name": "GÖÇÜK"
+        },
+        {
+          "name": "GÖKTAŞ"
+        },
+        {
+          "name": "GÖL YERİ"
+        },
+        {
+          "name": "GÜCCÜK KAŞ"
+        },
+        {
+          "name": "GÜCÜK BURNU"
+        },
+        {
+          "name": "HACI SOKAK"
+        },
+        {
+          "name": "HACILAR SOK."
+        },
+        {
+          "name": "HANİFENİN ESİK"
+        },
+        {
+          "name": "HATİPOĞLU SOK."
+        },
+        {
+          "name": "HATUN"
+        },
+        {
+          "name": "HUZUR"
+        },
+        {
+          "name": "İĞDELİ SOK."
+        },
+        {
+          "name": "İLKE"
+        },
+        {
+          "name": "İMAMOĞLU SULARI"
+        },
+        {
+          "name": "İRFAN ÜNLÜ"
+        },
+        {
+          "name": "İSMET ÜNLÜ"
+        },
+        {
+          "name": "KABADAYI"
+        },
+        {
+          "name": "KARAHAN"
+        },
+        {
+          "name": "KARAMAN"
+        },
+        {
+          "name": "KARTAL"
+        },
+        {
+          "name": "KAŞ KÖM"
+        },
+        {
+          "name": "KAŞAK KIRI"
+        },
+        {
+          "name": "KATIRCI YOLU"
+        },
+        {
+          "name": "KAYALI DERE"
+        },
+        {
+          "name": "KEPÜR"
+        },
+        {
+          "name": "KIRIM"
+        },
+        {
+          "name": "KIZILARGAÇ"
+        },
+        {
+          "name": "KIZILYILGIN"
+        },
+        {
+          "name": "KÖMYERİ"
+        },
+        {
+          "name": "KÖYÖNÜ"
+        },
+        {
+          "name": "KURTULUŞ"
+        },
+        {
+          "name": "KUŞ TEPESİ"
+        },
+        {
+          "name": "KUZU OBRUK"
+        },
+        {
+          "name": "KÜÇÇÜK KAŞ"
+        },
+        {
+          "name": "MEHMETCİK"
+        },
+        {
+          "name": "MEHTER"
+        },
+        {
+          "name": "MEŞE"
+        },
+        {
+          "name": "MUHTAR"
+        },
+        {
+          "name": "NAMAZLA"
+        },
+        {
+          "name": "OKUL SOK."
+        },
+        {
+          "name": "OSMAN GAZİ"
+        },
+        {
+          "name": "ÖMER MÜLAZIM CAD."
+        },
+        {
+          "name": "PANCARLIK AĞZI"
+        },
+        {
+          "name": "PİRİ REİS"
+        },
+        {
+          "name": "RECEP TAYYİP ERDOĞAN"
+        },
+        {
+          "name": "SİVRİAĞ"
+        },
+        {
+          "name": "SÖĞÜT"
+        },
+        {
+          "name": "SULUCA"
+        },
+        {
+          "name": "ŞAHİNLER SOK."
+        },
+        {
+          "name": "ŞENTÜRK"
+        },
+        {
+          "name": "ŞİRİN"
+        },
+        {
+          "name": "TEPE SOK."
+        },
+        {
+          "name": "TUNAHAN SOK."
+        },
+        {
+          "name": "TUZDERESİ"
+        },
+        {
+          "name": "TÜRKOĞLU"
+        },
+        {
+          "name": "UYSAL"
+        },
+        {
+          "name": "UYSALLAR"
+        },
+        {
+          "name": "ÜÇLER ÇİFTLİĞİ"
+        },
+        {
+          "name": "ÜNLÜ"
+        },
+        {
+          "name": "ÜNLÜ SOKAK"
+        },
+        {
+          "name": "VATAN"
+        },
+        {
+          "name": "YAZI"
+        },
+        {
+          "name": "YEDİEVLER SOK."
+        },
+        {
+          "name": "YENİ CAMİ SOK."
+        },
+        {
+          "name": "YENİ ÇIKMAZ"
+        },
+        {
+          "name": "YENİ SOK."
+        },
+        {
+          "name": "YERLİ"
+        },
+        {
+          "name": "YOKUŞ YOL SOKAK"
+        },
+        {
+          "name": "YOKUŞBAŞI"
+        },
+        {
+          "name": "ZAFER"
+        },
+        {
+          "name": "zxSOKAK"
+        }
+      ]
+    },
+    {
+      "name": "Yatukcu Mahallesi",
+      "sourceName": "YATUKCU MAHALLESİ",
+      "streets": [
+        {
+          "name": "15 TEMMUZ DEMOKRASİ ŞEHİDİ OSMAN ARSLAN"
+        },
+        {
+          "name": "15 TEMMUZ DEMOKRASİ ŞEHİDİ YAKUP KOZAN"
+        },
+        {
+          "name": "15 TEMMUZ DEMOKRASİ ŞEHİTLERİ"
+        },
+        {
+          "name": "AKÇE"
+        },
+        {
+          "name": "AKYÜZLER"
+        },
+        {
+          "name": "ALİ EFENDİ SOKAK"
+        },
+        {
+          "name": "ALPASLAN CADDESİ"
+        },
+        {
+          "name": "AYYILDIZ"
+        },
+        {
+          "name": "BAHÇELİ SOKAK"
+        },
+        {
+          "name": "BATTAL GAZİ"
+        },
+        {
+          "name": "BAYRAM"
+        },
+        {
+          "name": "BOZKIR"
+        },
+        {
+          "name": "CAMİİ SOKAK"
+        },
+        {
+          "name": "CEVİZLİ"
+        },
+        {
+          "name": "CEYHAN DEMİR"
+        },
+        {
+          "name": "CEYHAN SOK."
+        },
+        {
+          "name": "CUMA ÖNÜ"
+        },
+        {
+          "name": "ÇALTI"
+        },
+        {
+          "name": "ÇELİK"
+        },
+        {
+          "name": "ÇETİN"
+        },
+        {
+          "name": "ÇINAR SOKAK"
+        },
+        {
+          "name": "ÇORAK"
+        },
+        {
+          "name": "ÇORUM ÇANKIRI YOLU"
+        },
+        {
+          "name": "DAMÖNÜ"
+        },
+        {
+          "name": "DİZİLİ TAŞ"
+        },
+        {
+          "name": "DOYLA"
+        },
+        {
+          "name": "EDİP TİRYAKİ CADDESİ"
+        },
+        {
+          "name": "FAZİLET"
+        },
+        {
+          "name": "GEDİK"
+        },
+        {
+          "name": "GÖL BAHÇE"
+        },
+        {
+          "name": "GÜMÜŞ"
+        },
+        {
+          "name": "HATİPLER SOK."
+        },
+        {
+          "name": "İĞDELİ"
+        },
+        {
+          "name": "İTFAİYE"
+        },
+        {
+          "name": "KADİR EFENDİ"
+        },
+        {
+          "name": "KALEM"
+        },
+        {
+          "name": "KARDEŞ"
+        },
+        {
+          "name": "KAYMAKAM CEYHAN DEMİR"
+        },
+        {
+          "name": "KEPEZ"
+        },
+        {
+          "name": "KIRIM"
+        },
+        {
+          "name": "KOCA KIR"
+        },
+        {
+          "name": "KÖRKENDİ"
+        },
+        {
+          "name": "KÖSEOĞLU"
+        },
+        {
+          "name": "KÖYÖNÜ"
+        },
+        {
+          "name": "KURTDEDE"
+        },
+        {
+          "name": "KURTULUŞ"
+        },
+        {
+          "name": "MEHMET ATIF HOCA"
+        },
+        {
+          "name": "MEHTER"
+        },
+        {
+          "name": "MEKTEBİN ÇİFTLİĞİ"
+        },
+        {
+          "name": "MEMİŞOĞLU SOKAK"
+        },
+        {
+          "name": "MEVLANA SOKAK"
+        },
+        {
+          "name": "MUHARREM UYSAL CAD."
+        },
+        {
+          "name": "OKUMUŞ SOK."
+        },
+        {
+          "name": "OSMAN YILDIRIM CAD."
+        },
+        {
+          "name": "ÖREN"
+        },
+        {
+          "name": "PAMUKLA"
+        },
+        {
+          "name": "PAZAR"
+        },
+        {
+          "name": "PEHLİVAN SOK."
+        },
+        {
+          "name": "RECEP TAYYİP ERDOĞAN"
+        },
+        {
+          "name": "REİS"
+        },
+        {
+          "name": "SAFRAN"
+        },
+        {
+          "name": "SEMERCİLER SOK."
+        },
+        {
+          "name": "SEVGİ"
+        },
+        {
+          "name": "ŞEHİT MEHMET BOSTANCI"
+        },
+        {
+          "name": "ŞEN SOK."
+        },
+        {
+          "name": "ŞEYH ŞAMİL SOK."
+        },
+        {
+          "name": "ŞİFA"
+        },
+        {
+          "name": "ŞİRİN"
+        },
+        {
+          "name": "TEPECİK"
+        },
+        {
+          "name": "TUNA"
+        },
+        {
+          "name": "TURAN"
+        },
+        {
+          "name": "TUZLA"
+        },
+        {
+          "name": "UYSAL"
+        },
+        {
+          "name": "ÜÇLER ÇİFTLİĞİ"
+        },
+        {
+          "name": "YONCALI ÇİFTLİĞİ KÜMESİ"
+        },
+        {
+          "name": "YUNUS EMRE"
+        },
+        {
+          "name": "ZAFER"
+        },
+        {
+          "name": "zxSOKAK"
+        }
+      ]
+    },
+    {
+      "name": "Yeni Mahallesi",
+      "sourceName": "YENİ MAHALLESİ",
+      "streets": [
+        {
+          "name": "1. HACIBAYRAM"
+        },
+        {
+          "name": "1.Sokak"
+        },
+        {
+          "name": "1.ŞEHİT CEMAL ÜNLÜ"
+        },
+        {
+          "name": "15 TEMMUZ ŞEHİT OSMAN ARSLAN CADDESİ"
+        },
+        {
+          "name": "2. HACIBAYRAM"
+        },
+        {
+          "name": "2.ŞEHİT CEMAL ÜNLÜ"
+        },
+        {
+          "name": "3. HACIBAYRAM"
+        },
+        {
+          "name": "3.ŞEHİT CEMAL ÜNLÜ"
+        },
+        {
+          "name": "ABAZ"
+        },
+        {
+          "name": "ABRUK"
+        },
+        {
+          "name": "AHMET SADIK"
+        },
+        {
+          "name": "AHMET YASEVİ"
+        },
+        {
+          "name": "AK SOKAK"
+        },
+        {
+          "name": "AK TOPRAKLIK"
+        },
+        {
+          "name": "AKYOL"
+        },
+        {
+          "name": "AKYOLUN BAŞI"
+        },
+        {
+          "name": "ALICI"
+        },
+        {
+          "name": "ALİ ÇİYLİK"
+        },
+        {
+          "name": "ALPARSLAN"
+        },
+        {
+          "name": "ALTUNCU"
+        },
+        {
+          "name": "ANADOLU"
+        },
+        {
+          "name": "ARPALIK"
+        },
+        {
+          "name": "ASLAN"
+        },
+        {
+          "name": "ASLANBAŞ"
+        },
+        {
+          "name": "ASLANBAŞ SOKAK"
+        },
+        {
+          "name": "asma"
+        },
+        {
+          "name": "ASMANIN KUZ"
+        },
+        {
+          "name": "ATIF HOCA"
+        },
+        {
+          "name": "BARBOROS"
+        },
+        {
+          "name": "BAYRAMOĞLU PINAR"
+        },
+        {
+          "name": "BELKUYU"
+        },
+        {
+          "name": "BELÖREN"
+        },
+        {
+          "name": "BEREKET"
+        },
+        {
+          "name": "BEYAZIT"
+        },
+        {
+          "name": "BİLGİ SOKAK"
+        },
+        {
+          "name": "BİLİM SOKAK"
+        },
+        {
+          "name": "BLOK"
+        },
+        {
+          "name": "BOĞAZİÇİ"
+        },
+        {
+          "name": "BOSNA"
+        },
+        {
+          "name": "CAMİ SOK."
+        },
+        {
+          "name": "CEYLAN SOKAK"
+        },
+        {
+          "name": "CUMHURİYET MEYDANI"
+        },
+        {
+          "name": "ÇANKIRI CAD."
+        },
+        {
+          "name": "ÇARDAK ÇUKURU"
+        },
+        {
+          "name": "ÇATAL AHLAT"
+        },
+        {
+          "name": "ÇAVUŞ"
+        },
+        {
+          "name": "ÇAYBAŞI"
+        },
+        {
+          "name": "ÇİTİRİK"
+        },
+        {
+          "name": "ÇOBAN"
+        },
+        {
+          "name": "ÇORUM"
+        },
+        {
+          "name": "Demir Sokak"
+        },
+        {
+          "name": "DEMİRCAN"
+        },
+        {
+          "name": "DENİZ"
+        },
+        {
+          "name": "DOÇ.DR.VALİ ZÜLKİF DAĞLI CAD."
+        },
+        {
+          "name": "DR.AHMET SADIK"
+        },
+        {
+          "name": "DUMLUPINAR"
+        },
+        {
+          "name": "DUYMUŞ"
+        },
+        {
+          "name": "EFE"
+        },
+        {
+          "name": "EMNİYET"
+        },
+        {
+          "name": "ERASLAN SOKAK"
+        },
+        {
+          "name": "ESENKAYA SOKAK"
+        },
+        {
+          "name": "ESNAF SİTESİ"
+        },
+        {
+          "name": "FIRIN"
+        },
+        {
+          "name": "GAZİ"
+        },
+        {
+          "name": "GEZ BELİ"
+        },
+        {
+          "name": "GÜNSAZAK"
+        },
+        {
+          "name": "GÜREŞ"
+        },
+        {
+          "name": "GÜVERCİN"
+        },
+        {
+          "name": "HACIBAYRAM"
+        },
+        {
+          "name": "HAMZA SOKAK"
+        },
+        {
+          "name": "HİLAL SOK."
+        },
+        {
+          "name": "HÜKÜMET SOKAK"
+        },
+        {
+          "name": "İĞDELİ"
+        },
+        {
+          "name": "İLİM"
+        },
+        {
+          "name": "İNCE SOKAK"
+        },
+        {
+          "name": "KABAKCI SOKAK"
+        },
+        {
+          "name": "KALEDİBİ"
+        },
+        {
+          "name": "KARAALİNİN ÇAYIR"
+        },
+        {
+          "name": "KARAÇALI"
+        },
+        {
+          "name": "KARAKOCA"
+        },
+        {
+          "name": "KARŞIYAKA"
+        },
+        {
+          "name": "KARTAL SOKAK"
+        },
+        {
+          "name": "KAYA SOKAK"
+        },
+        {
+          "name": "KAYADİBİ"
+        },
+        {
+          "name": "KAYNAK"
+        },
+        {
+          "name": "KAYTAN SOKAK"
+        },
+        {
+          "name": "KESKİNLER"
+        },
+        {
+          "name": "KIRAÇ"
+        },
+        {
+          "name": "KIYI SOKAK"
+        },
+        {
+          "name": "KIZILBAYIR"
+        },
+        {
+          "name": "KIZILCUK"
+        },
+        {
+          "name": "KÖKEN"
+        },
+        {
+          "name": "KÖKLÜ"
+        },
+        {
+          "name": "KURT SOKAK"
+        },
+        {
+          "name": "MEHMET ŞİMŞEK CADDESİ"
+        },
+        {
+          "name": "MENZİL"
+        },
+        {
+          "name": "MEVLANA SOK."
+        },
+        {
+          "name": "MEZARLIK KÜMESİ"
+        },
+        {
+          "name": "MEZARLIK KÜMESİ 1."
+        },
+        {
+          "name": "MEZARLIK KÜMESİ 2."
+        },
+        {
+          "name": "MEZARLIK KÜMESİ 3."
+        },
+        {
+          "name": "MİMARSİNAN"
+        },
+        {
+          "name": "NAMIK KEMAL"
+        },
+        {
+          "name": "NEŞE"
+        },
+        {
+          "name": "OKÇU"
+        },
+        {
+          "name": "ORMAN"
+        },
+        {
+          "name": "OSMANGAZİ SOK."
+        },
+        {
+          "name": "OYUN"
+        },
+        {
+          "name": "ÖĞRETMEN HASAN ÜNLÜ"
+        },
+        {
+          "name": "ÖĞRETMEN SOKAK"
+        },
+        {
+          "name": "ÖMERAĞA SOKAK"
+        },
+        {
+          "name": "ÖREN"
+        },
+        {
+          "name": "ÖREN 1"
+        },
+        {
+          "name": "ÖREN 2"
+        },
+        {
+          "name": "ÖREN 3"
+        },
+        {
+          "name": "ÖREN 3. SOKAK"
+        },
+        {
+          "name": "ÖREN 4"
+        },
+        {
+          "name": "ÖREN 4 SOKAK"
+        },
+        {
+          "name": "ÖREN 5"
+        },
+        {
+          "name": "ÖREN 6"
+        },
+        {
+          "name": "ÖREN 7"
+        },
+        {
+          "name": "ÖREN 8"
+        },
+        {
+          "name": "ÖZALP"
+        },
+        {
+          "name": "PAZAR"
+        },
+        {
+          "name": "PINAR SOKAK"
+        },
+        {
+          "name": "POTUK SOKAK"
+        },
+        {
+          "name": "Sadık Ahmet Sokak"
+        },
+        {
+          "name": "SAKARYA SOKAK"
+        },
+        {
+          "name": "SARMAYOL"
+        },
+        {
+          "name": "SOFU"
+        },
+        {
+          "name": "SOLMAZ"
+        },
+        {
+          "name": "ŞAHİN"
+        },
+        {
+          "name": "ŞEHİT CEMAL ÜNLÜ (1-51)"
+        },
+        {
+          "name": "ŞEHİT CEMAL ÜNLÜ (52-100)"
+        },
+        {
+          "name": "ŞEHİT NEVZAT ELGÜN (1-50)"
+        },
+        {
+          "name": "ŞEHİT NEVZAT ELGÜN (51-200)"
+        },
+        {
+          "name": "ŞEKERCİ SOKAK"
+        },
+        {
+          "name": "ŞİFA"
+        },
+        {
+          "name": "TAŞ"
+        },
+        {
+          "name": "TEVEKLİ SOKAK"
+        },
+        {
+          "name": "TİRYAKİ"
+        },
+        {
+          "name": "TÜLÜCE TEPE"
+        },
+        {
+          "name": "ÜLKÜ SOK."
+        },
+        {
+          "name": "YAVUZ CAD."
+        },
+        {
+          "name": "YOKUŞ YOLU"
+        },
+        {
+          "name": "YOLCU"
+        },
+        {
+          "name": "YONCALI"
+        },
+        {
+          "name": "ZİYA GÖKALP CAD."
+        },
+        {
+          "name": "ZÜBEYDE HANIM CAD."
+        },
+        {
+          "name": "zxSOKAK"
+        }
+      ]
+    }
+  ]
+}

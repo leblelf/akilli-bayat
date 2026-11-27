@@ -1,0 +1,42 @@
+AKILLI BAYAT — 2.11.0 YEREL KABUL SÜRÜMÜ
+26 Kasım 2026
+
+Windows yönetim istemcisi ve gerçek yerel API/veritabanı birlikte çalışır.
+Bu paket kurumun üretim sistemine bağlanmaz. Canlı kullanım onayı değildir.
+
+KURULUM
+Windows x64, Node.js 24 ve MongoDB Server 8 kurulu olmalıdır. Yönetici
+istemcisi kendi .NET çalışma zamanını içerir. Kurulum mevcut demo kayıtlarını
+ve kullanıcı oturum dosyalarını silmez. Kurulumdan önce uygulamayı kapatın
+ve yerel demo sunucusunu durdurun; veritabanı yedeğini ayrıca alın.
+Başlatma: Masaüstündeki Akıllı Bayat Demo kısayolu.
+Ortak mobil: Akıllı Bayat Ortak Mobil kısayolu; telefon aynı güvenilir ağda.
+Android sunum kabuğu 1.5.0-demo sürümündedir; yeni Windows sürümüyle uyumludur.
+
+HESAPLAR
+Sabit veya herkese açık parola yoktur. İlk kurulumda rastgele parolalı demo
+hesapları özel demo/.runtime/demo-accounts.json dosyasında oluşturulur.
+Bu dosyayı sunum paketine veya GitHub'a eklemeyin. Yeni yönetim hesapları
+ilk girişte parola değiştirir. Mevcut hesapların parolası güncellemeyle sıfırlanmaz.
+Beni Hatırla güvenli oturumu korur; parola/rol değişimi veya sunucu iptali
+gibi güvenlik olayları yeniden giriş gerektirebilir.
+
+YENİLİKLER
+- Personelin kendi biriminde kendisine bağlı iş kaydı oluşturması.
+- Görevlendirme onayı ile iş tamamlama onayının ayrılması.
+- Personel/vatandaş listelerinde sunucu taraflı arama, etkinlik filtresi,
+  sıralama, sayfa boyutu ve önceki/sonraki sayfa.
+- Sürüm ve sağlama toplamıyla korunan iki veritabanı geçişi.
+- Yerel yedekleme ve yeni test veritabanına güvenli geri yükleme aracı.
+- Windows Defender mevcutsa gerçek dosya taraması; tarama yapılamadığında
+  dosya karantinada kalır, temizmiş gibi indirilmez.
+
+SINIRLAR
+Kurulum imzasızdır; kurumsal imzalı otomatik güncelleme için yayıncı
+sertifikası gerekir. SMS, e-posta, web push ve resmi ödeme entegrasyonları
+sağlayıcı/kurum yapılandırması olmadan gönderilmiş veya ödenmiş sayılmaz.
+Temiz ikinci Windows cihazı bulunmadığı için o kabul ayrı açık iştir.
+Tam ekran bazlı canlı veri kabulü, çok belgeli işlem tutarlılığı ve üretim
+yük/bağımsız güvenlik testleri tamamlanmış sayılmaz.
+Güncel kanıt ve açık işler: docs/PROJECT_COMPLETION_REPORT.md,
+docs/FUNCTIONAL_TEST_REPORT.md ve docs/KNOWN_ISSUES.md.

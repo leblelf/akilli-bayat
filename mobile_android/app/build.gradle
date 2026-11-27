@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'tr.bayat.belediye.vatandas.demo'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'tr.bayat.belediye.vatandas.demo'
+        minSdk 26
+        targetSdk 35
+        versionCode 6
+        versionName '1.5.0-demo'
+    }
+    buildTypes {
+        release {
+            // Presentation APK only. Replace applicationId and signing policy for production.
+            signingConfig signingConfigs.debug
+            debuggable false
+            minifyEnabled false
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+}

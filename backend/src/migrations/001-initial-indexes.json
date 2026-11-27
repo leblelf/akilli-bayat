@@ -1,0 +1,733 @@
+[
+  {
+    "collection": "auditlogs",
+    "indexes": [
+      {
+        "key": {
+          "actor": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "action": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "resourceId": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "resourceType": 1,
+          "resourceId": 1,
+          "createdAt": -1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "authchallenges",
+    "indexes": [
+      {
+        "key": {
+          "user": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "expiresAt": 1
+        },
+        "expireAfterSeconds": 0,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "authsessions",
+    "indexes": [
+      {
+        "key": {
+          "user": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "expiresAt": 1
+        },
+        "expireAfterSeconds": 0,
+        "background": true
+      },
+      {
+        "key": {
+          "revokedAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "user": 1,
+          "revokedAt": 1,
+          "expiresAt": -1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "user": 1,
+          "device": 1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "bookingslots",
+    "indexes": [
+      {
+        "key": {
+          "startAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "department": 1,
+          "staff": 1,
+          "kind": 1,
+          "startAt": 1
+        },
+        "unique": true,
+        "background": true
+      },
+      {
+        "key": {
+          "reservations.citizen": 1,
+          "startAt": -1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "bookingclaims",
+    "indexes": [
+      {
+        "key": {
+          "citizen": 1,
+          "startAt": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "bookingpolicies",
+    "indexes": [
+      {
+        "key": {
+          "department": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "citizenverifications",
+    "indexes": [
+      {
+        "key": {
+          "expiresAt": 1
+        },
+        "expireAfterSeconds": 0,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "citizendeliveries",
+    "indexes": [
+      {
+        "key": {
+          "eventKey": 1
+        },
+        "unique": true,
+        "sparse": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "privacytickets",
+    "indexes": []
+  },
+  {
+    "collection": "demopayments",
+    "indexes": [
+      {
+        "key": {
+          "reference": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "citizenavatars",
+    "indexes": [
+      {
+        "key": {
+          "citizen": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "passkeys",
+    "indexes": [
+      {
+        "key": {
+          "citizen": 1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "passkeychallenges",
+    "indexes": [
+      {
+        "key": {
+          "expiresAt": 1
+        },
+        "expireAfterSeconds": 0,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "webpushsubscriptions",
+    "indexes": [
+      {
+        "key": {
+          "citizen": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "endpointHash": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "contentitems",
+    "indexes": [
+      {
+        "key": {
+          "type": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "status": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "isCritical": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "neighborhood": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "publishAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "expiresAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "deletedAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "type": 1,
+          "status": 1,
+          "publishAt": -1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "status": 1,
+          "publishAt": -1,
+          "deletedAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "title": "text",
+          "summary": "text",
+          "body": "text"
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "source.url": 1
+        },
+        "unique": true,
+        "partialFilterExpression": {
+          "source.url": {
+            "$type": "string"
+          }
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "location": "2dsphere"
+        },
+        "sparse": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "departments",
+    "indexes": [
+      {
+        "key": {
+          "name": 1
+        },
+        "unique": true,
+        "background": true
+      },
+      {
+        "key": {
+          "code": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "files",
+    "indexes": [
+      {
+        "key": {
+          "owner": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "request": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "operation": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "deletedAt": 1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "municipalityrequests",
+    "indexes": [
+      {
+        "key": {
+          "trackingNumber": 1
+        },
+        "unique": true,
+        "background": true
+      },
+      {
+        "key": {
+          "citizen": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "category": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "neighborhood": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "department": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "assignedStaff": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "status": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "deletedAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "location": "2dsphere"
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "citizen": 1,
+          "createdAt": -1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "citizen": 1,
+          "clientRequestId": 1
+        },
+        "unique": true,
+        "background": true
+      },
+      {
+        "key": {
+          "department": 1,
+          "status": 1,
+          "createdAt": -1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "municipalitysites",
+    "indexes": [
+      {
+        "key": {
+          "key": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "neighborhoods",
+    "indexes": [
+      {
+        "key": {
+          "name": 1
+        },
+        "unique": true,
+        "background": true
+      },
+      {
+        "key": {
+          "deletedAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "name": 1,
+          "deletedAt": 1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "notificationcampaigns",
+    "indexes": [
+      {
+        "key": {
+          "scheduledAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "status": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "status": 1,
+          "scheduledAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "target": 1,
+          "users": 1,
+          "scheduledAt": -1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "eventKey": 1
+        },
+        "unique": true,
+        "sparse": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "notificationreceipts",
+    "indexes": [
+      {
+        "key": {
+          "user": 1,
+          "notification": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "operationrecords",
+    "indexes": [
+      {
+        "key": {
+          "number": 1
+        },
+        "unique": true,
+        "background": true
+      },
+      {
+        "key": {
+          "kind": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "status": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "demoKey": 1
+        },
+        "unique": true,
+        "sparse": true,
+        "background": true
+      },
+      {
+        "key": {
+          "department": 1,
+          "kind": 1,
+          "status": 1,
+          "createdAt": -1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "assignedStaff": 1,
+          "dueAt": 1
+        },
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "operationcounters",
+    "indexes": []
+  },
+  {
+    "collection": "refreshtokens",
+    "indexes": [
+      {
+        "key": {
+          "user": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "sessionId": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "tokenHash": 1
+        },
+        "unique": true,
+        "background": true
+      },
+      {
+        "key": {
+          "expiresAt": 1
+        },
+        "expireAfterSeconds": 0,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "rolepolicies",
+    "indexes": [
+      {
+        "key": {
+          "role": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "surveyresponses",
+    "indexes": [
+      {
+        "key": {
+          "survey": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "citizen": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "survey": 1,
+          "citizen": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "systemsettings",
+    "indexes": [
+      {
+        "key": {
+          "key": 1
+        },
+        "unique": true,
+        "background": true
+      }
+    ]
+  },
+  {
+    "collection": "users",
+    "indexes": [
+      {
+        "key": {
+          "email": 1
+        },
+        "unique": true,
+        "sparse": true,
+        "background": true
+      },
+      {
+        "key": {
+          "phone": 1
+        },
+        "unique": true,
+        "sparse": true,
+        "background": true
+      },
+      {
+        "key": {
+          "role": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "isActive": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "deletedAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "email": 1,
+          "deletedAt": 1
+        },
+        "background": true
+      },
+      {
+        "key": {
+          "phone": 1,
+          "deletedAt": 1
+        },
+        "background": true
+      }
+    ]
+  }
+]

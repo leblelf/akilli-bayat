@@ -3,6 +3,7 @@ import { CONTENT_STATUSES, CONTENT_TYPES } from '../models/content-item.js';
 
 const objectId = Joi.string().hex().length(24);
 const optionalDate = Joi.date().iso().allow(null);
+const safeUrl = Joi.string().uri({ scheme: ['https'] }).max(1000).allow('');
 
 const contentFields = {
   type: Joi.string().valid(...CONTENT_TYPES),
@@ -12,11 +13,11 @@ const contentFields = {
   category: Joi.string().trim().max(80).allow(''),
   status: Joi.string().valid(...CONTENT_STATUSES),
   isCritical: Joi.boolean(),
-  coverImageUrl: Joi.string().uri().max(1000).allow(''),
-  gallery: Joi.array().items(Joi.string().uri().max(1000)).max(20),
+  coverImageUrl: safeUrl,
+  gallery: Joi.array().items(Joi.string().uri({ scheme: ['https'] }).max(1000)).max(20),
   attachments: Joi.array().items(Joi.object({
     name: Joi.string().trim().max(200).required(),
-    url: Joi.string().uri().max(1000).required(),
+    url: Joi.string().uri({ scheme: ['https'] }).max(1000).required(),
   })).max(20),
   neighborhood: Joi.string().trim().max(100).allow(''),
   address: Joi.string().trim().max(500).allow(''),
@@ -27,7 +28,8 @@ const contentFields = {
   publishAt: optionalDate,
   expiresAt: optionalDate,
   targetAudience: Joi.string().valid('all', 'neighborhood', 'citizens', 'staff', 'agricultureSubscribers'),
-  details: Joi.object().unknown(true),
+  details: Joi.object().max(30).unknown(true).custom((value, helpers) =>
+    JSON.stringify(value).length <= 10000 ? value : helpers.error('object.max')),
 };
 
 export const createContentSchema = Joi.object({
@@ -42,7 +44,7 @@ export const publicContentQuerySchema = Joi.object({
   type: Joi.string().valid(...CONTENT_TYPES),
   search: Joi.string().trim().max(100).allow(''),
   neighborhood: Joi.string().trim().max(100).allow(''),
-  page: Joi.number().integer().min(1).default(1),
+  page: Joi.number().integer().min(1).max(10000).default(1),
   limit: Joi.number().integer().min(1).max(50).default(20),
 });
 
@@ -50,22 +52,30 @@ export const adminContentQuerySchema = Joi.object({
   type: Joi.string().valid(...CONTENT_TYPES),
   status: Joi.string().valid(...CONTENT_STATUSES),
   search: Joi.string().trim().max(100).allow(''),
-  page: Joi.number().integer().min(1).default(1),
+  page: Joi.number().integer().min(1).max(10000).default(1),
   limit: Joi.number().integer().min(1).max(100).default(30),
 });
 
 export const notificationSchema = Joi.object({
   title: Joi.string().trim().min(3).max(120).required(),
   message: Joi.string().trim().min(3).max(1000).required(),
-  imageUrl: Joi.string().uri().max(1000).allow(''),
-  linkedPage: Joi.string().trim().max(200).allow(''),
+  imageUrl: safeUrl,
+  linkedPage: Joi.string().trim().max(200).pattern(/^(?:$|\/(?!\/)[A-Za-z0-9/_?=&%-]*)$/u).allow(''),
   target: Joi.string().valid('all', 'neighborhood', 'users', 'staff', 'department', 'mukhtar', 'agricultureSubscribers', 'eventSubscribers').default('all'),
-  neighborhoods: Joi.array().items(Joi.string().trim().max(100)).max(100),
-  users: Joi.array().items(objectId).max(500),
+  neighborhoods: Joi.array().items(Joi.string().trim().min(2).max(100)).min(1).max(100).unique(),
+  users: Joi.array().items(objectId).min(1).max(500).unique(),
   department: objectId,
   isCritical: Joi.boolean().default(false),
   scheduledAt: Joi.date().iso().default(() => new Date()),
   confirmCritical: Joi.boolean().default(false),
+}).custom((value, helpers) => {
+  if (value.target === 'users' && !value.users?.length) return helpers.error('any.invalid');
+  if (value.target === 'neighborhood' && !value.neighborhoods?.length) return helpers.error('any.invalid');
+  if (value.target === 'department' && !value.department) return helpers.error('any.invalid');
+  if (value.target !== 'users' && value.users) return helpers.error('any.invalid');
+  if (value.target !== 'neighborhood' && value.neighborhoods) return helpers.error('any.invalid');
+  if (value.target !== 'department' && value.department) return helpers.error('any.invalid');
+  return value;
 });
 
 export const preferencesSchema = Joi.object({

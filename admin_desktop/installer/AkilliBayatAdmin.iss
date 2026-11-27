@@ -1,5 +1,13 @@
 #define MyAppName "Akıllı Bayat Yönetim"
-#define MyAppVersion "2.2.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "2.7.4"
+#endif
+#ifndef PublishDir
+  #define PublishDir "..\publish"
+#endif
+#ifndef DeliveryOutput
+  #define DeliveryOutput "output"
+#endif
 #define MyAppPublisher "Çorum Bayat Belediyesi"
 #define MyAppExeName "AkilliBayatAdmin.exe"
 #ifdef PublicUpdate
@@ -15,7 +23,7 @@ AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\Akilli Bayat Yönetim
 DefaultGroupName=Akıllı Bayat
-OutputDir=output
+OutputDir={#DeliveryOutput}
 OutputBaseFilename={#MyOutputBaseFilename}
 Compression=lzma2
 SolidCompression=yes
@@ -35,23 +43,28 @@ VersionInfoVersion={#MyAppVersion}
 VersionInfoProductVersion={#MyAppVersion}
 VersionInfoProductName={#MyAppName}
 DisableProgramGroupPage=auto
+InfoBeforeFile=TeslimBilgisi.txt
+
+[Languages]
+Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 
 [Files]
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\..\backend\src\*"; DestDir: "{app}\backend\src"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\..\backend\node_modules\*"; DestDir: "{app}\backend\node_modules"; Excludes: ".cache\*"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\..\backend\package.json"; DestDir: "{app}\backend"; Flags: ignoreversion
-Source: "..\..\backend\package-lock.json"; DestDir: "{app}\backend"; Flags: ignoreversion
-#ifndef PublicUpdate
-Source: "..\..\backend\.env"; DestDir: "{app}\backend"; Flags: ignoreversion onlyifdoesntexist
-#endif
+Source: "{#PublishDir}\AkilliBayatAdmin.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#PublishDir}\*.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#PublishDir}\AkilliBayatAdmin.deps.json"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#PublishDir}\AkilliBayatAdmin.runtimeconfig.json"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#PublishDir}\runtimes\*.dll"; DestDir: "{app}\runtimes"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
+Source: "{#PublishDir}\Assets\*.jpg"; DestDir: "{app}\Assets"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#PublishDir}\Assets\*.png"; DestDir: "{app}\Assets"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#PublishDir}\Assets\*.ico"; DestDir: "{app}\Assets"; Flags: ignoreversion skipifsourcedoesntexist
+; Üretim Windows paketi API istemcisidir. Backend/.env/veritabanı bu pakete alınmaz.
 
 [Icons]
 Name: "{autoprograms}\Akıllı Bayat Yönetim"; Filename: "{app}\{#MyAppExeName}"
 Name: "{autodesktop}\Akıllı Bayat Yönetim"; Filename: "{app}\{#MyAppExeName}"
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Akıllı Bayat Yönetim'i çalıştır"; Flags: nowait postinstall
+Filename: "{app}\{#MyAppExeName}"; Description: "Akıllı Bayat Yönetim'i çalıştır"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [Code]
 var

@@ -1,20 +1,88 @@
-<UserControl x:Class="AkilliBayatAdmin.Views.DashboardView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ScrollViewer><StackPanel Margin="28,24,28,32">
-        <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <StackPanel><TextBlock Text="Genel Bakış" Style="{StaticResource PageTitle}"/><TextBlock Text="Bayat Belediyesi hizmet ve operasyon özeti" Style="{StaticResource BodySecondary}" Margin="0,4,0,0"/></StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal"><ComboBox Width="140" SelectedIndex="1"><ComboBoxItem>Son 7 Gün</ComboBoxItem><ComboBoxItem>Son 30 Gün</ComboBoxItem><ComboBoxItem>Son 3 Ay</ComboBoxItem></ComboBox><Button Content="Rapor Oluştur" Style="{StaticResource SecondaryButton}" Margin="8,0" Command="{Binding DemoActionCommand}" CommandParameter="Dashboard raporu önizlemeye hazırlandı."/><Button Content="&#xE72C;" Style="{StaticResource IconButton}" Command="{Binding DemoActionCommand}" CommandParameter="Dashboard verileri yenilendi."/></StackPanel>
-        </Grid>
-        <ItemsControl ItemsSource="{Binding UiKpis}" Margin="0,0,0,20"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate>
-            <Border Style="{StaticResource Card}" Margin="0,0,12,12"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="48"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="{Binding Label}" Style="{StaticResource BodySecondary}"/><TextBlock Text="{Binding Value}" FontSize="26" FontWeight="SemiBold" Margin="0,8,0,5"/><TextBlock Text="{Binding Change}" Foreground="{DynamicResource Success}" FontSize="11"/></StackPanel><Border Grid.Column="1" Width="44" Height="44" CornerRadius="22" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top"><TextBlock Text="{Binding Icon}" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Grid></Border>
-        </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
-        <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <Border Style="{StaticResource Card}" Margin="0,0,12,0"><StackPanel><Grid><TextBlock Text="Talep Trendi" Style="{StaticResource SectionTitle}"/><StackPanel HorizontalAlignment="Right" Orientation="Horizontal"><Button Content="7 Gün" Style="{StaticResource SecondaryButton}" Height="32" MinWidth="60"/><Button Content="30 Gün" Style="{StaticResource PrimaryButton}" Height="32" MinWidth="66" Margin="6,0,0,0"/></StackPanel></Grid><Grid Height="220" Margin="0,20,0,0"><ItemsControl VerticalAlignment="Stretch"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="5"/></ItemsPanelTemplate></ItemsControl.ItemsPanel><Border BorderBrush="{DynamicResource ChartGrid}" BorderThickness="0,0,0,1"/><Border BorderBrush="{DynamicResource ChartGrid}" BorderThickness="0,0,0,1"/><Border BorderBrush="{DynamicResource ChartGrid}" BorderThickness="0,0,0,1"/><Border BorderBrush="{DynamicResource ChartGrid}" BorderThickness="0,0,0,1"/><Border BorderBrush="{DynamicResource ChartGrid}" BorderThickness="0,0,0,1"/></ItemsControl><Polyline Stroke="{DynamicResource AccentSecond}" StrokeThickness="3" Points="0,182 78,156 156,162 234,110 312,126 390,72 468,92 546,42 624,58" Stretch="Fill" Margin="10"/><Ellipse Width="10" Height="10" Fill="{DynamicResource Turquoise}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,46,4,0"/></Grid><Grid><TextBlock Text="18 Tem" Style="{StaticResource Caption}"/><TextBlock Text="25 Tem" Style="{StaticResource Caption}" HorizontalAlignment="Center"/><TextBlock Text="16 Ağu" Style="{StaticResource Caption}" HorizontalAlignment="Right"/></Grid></StackPanel></Border>
-            <Border Grid.Column="1" Style="{StaticResource Card}"><StackPanel><TextBlock Text="Kategori Dağılımı" Style="{StaticResource SectionTitle}"/><Grid Height="154" Margin="0,12"><Ellipse Width="138" Height="138" Stroke="{DynamicResource BorderColor}" StrokeThickness="24"/><Ellipse Width="138" Height="138" Stroke="{DynamicResource Turquoise}" StrokeThickness="24" StrokeDashArray="3 2" StrokeDashCap="Round" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform></Ellipse><StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"><TextBlock Text="248" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center"/><TextBlock Text="Toplam" Style="{StaticResource Caption}"/></StackPanel></Grid><UniformGrid Columns="2"><TextBlock Text="● Yol  %28" Foreground="{DynamicResource AccentSecond}" Margin="4"/><TextBlock Text="● Su  %21" Foreground="{DynamicResource Turquoise}" Margin="4"/><TextBlock Text="● Çöp  %17" Foreground="{DynamicResource Warning}" Margin="4"/><TextBlock Text="● Diğer  %34" Foreground="{DynamicResource MutedText}" Margin="4"/></UniformGrid></StackPanel></Border>
-        </Grid>
-        <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width=".85*"/></Grid.ColumnDefinitions>
-            <Border Style="{StaticResource Card}" Margin="0,0,12,0"><StackPanel><Grid><TextBlock Text="Mahalle Analizi" Style="{StaticResource SectionTitle}"/><TextBlock Text="Talep yoğunluğu" Style="{StaticResource Caption}" HorizontalAlignment="Right"/></Grid><StackPanel Margin="0,18,0,0"><TextBlock Text="Merkez  82"/><ProgressBar Value="82" Maximum="100" Height="8" Margin="0,6,0,12" Foreground="{DynamicResource Accent}"/><TextBlock Text="Cumhuriyet  64"/><ProgressBar Value="64" Maximum="100" Height="8" Margin="0,6,0,12" Foreground="{DynamicResource Turquoise}"/><TextBlock Text="Yeni Mahalle  47"/><ProgressBar Value="47" Maximum="100" Height="8" Margin="0,6,0,12" Foreground="{DynamicResource Gold}"/><TextBlock Text="Yatukcu  31"/><ProgressBar Value="31" Maximum="100" Height="8" Margin="0,6,0,0" Foreground="{DynamicResource Success}"/></StackPanel></StackPanel></Border>
-            <Border Grid.Column="1" Style="{StaticResource Card}" Background="{DynamicResource MapBackground}"><Grid><StackPanel VerticalAlignment="Top"><TextBlock Text="Harita Özeti" Style="{StaticResource SectionTitle}"/><TextBlock Text="Canlı operasyon işaretleri" Style="{StaticResource BodySecondary}"/></StackPanel><Canvas Margin="0,54,0,0"><Path Stroke="{DynamicResource BorderColor}" StrokeThickness="2" Data="M 15,115 C 80,20 150,165 225,65 S 330,155 420,45"/><Ellipse Width="18" Height="18" Fill="{DynamicResource Danger}" Canvas.Left="88" Canvas.Top="72"/><Ellipse Width="16" Height="16" Fill="{DynamicResource Turquoise}" Canvas.Left="212" Canvas.Top="52"/><Ellipse Width="16" Height="16" Fill="{DynamicResource Warning}" Canvas.Left="320" Canvas.Top="106"/></Canvas><Button Content="Tam Haritayı Aç" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Command="{Binding NavigateUiCommand}" CommandParameter="map"/></Grid></Border>
-        </Grid>
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Style="{StaticResource Card}" Margin="0,0,12,0"><StackPanel><Grid Margin="0,0,0,14"><TextBlock Text="Son Talepler" Style="{StaticResource SectionTitle}"/><Button Content="Tümünü Gör" Style="{StaticResource SecondaryButton}" Height="32" HorizontalAlignment="Right" Command="{Binding NavigateUiCommand}" CommandParameter="requests"/></Grid><DataGrid ItemsSource="{Binding UiRequests}" MaxHeight="320"><DataGrid.Columns><DataGridTextColumn Header="Takip No" Binding="{Binding TrackingNumber}" Width="140"/><DataGridTextColumn Header="Vatandaş" Binding="{Binding Citizen}" Width="*"/><DataGridTextColumn Header="Kategori" Binding="{Binding Category}" Width="110"/><DataGridTextColumn Header="Mahalle" Binding="{Binding Neighborhood}" Width="120"/><DataGridTextColumn Header="Durum" Binding="{Binding Status}" Width="130"/><DataGridTextColumn Header="Tarih" Binding="{Binding Date}" Width="150"/></DataGrid.Columns></DataGrid></StackPanel></Border><Border Grid.Column="1" Style="{StaticResource Card}"><StackPanel><TextBlock Text="Son Aktiviteler" Style="{StaticResource SectionTitle}" Margin="0,0,0,12"/><ItemsControl ItemsSource="{Binding UiActivities}"><ItemsControl.ItemTemplate><DataTemplate><Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition/></Grid.ColumnDefinitions><Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top"><Ellipse Width="7" Height="7" Fill="{DynamicResource Accent}"/></Border><StackPanel Grid.Column="1"><TextBlock Text="{Binding Title}" FontWeight="SemiBold"/><TextBlock Text="{Binding Detail}" Style="{StaticResource BodySecondary}" Margin="0,2"/><TextBlock Text="{Binding Time}" Style="{StaticResource Caption}"/></StackPanel></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border></Grid>
-    </StackPanel></ScrollViewer>
+<UserControl x:Class="AkilliBayatAdmin.Views.DashboardView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:AkilliBayatAdmin.Controls" ui:Presentation.Animate="True" Foreground="{DynamicResource TextPrimary}">
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="{StaticResource PageSpacing}">
+   <Grid Margin="0,0,0,18">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Text="Genel Bakış" Style="{StaticResource PageTitle}"/><TextBlock Text="Bayat Belediyesi hizmet ve operasyon özeti" Style="{StaticResource BodySecondary}" Margin="0,4,0,0"/></StackPanel>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+     <TextBlock Text="{Binding DashboardUpdatedLabel}" Style="{StaticResource Caption}" Margin="0,0,16,0" MaxWidth="180" VerticalAlignment="Center"/>
+     <Button Content="Raporlar" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateUiCommand}" CommandParameter="reports" Margin="0,0,8,0"/>
+     <Button Content="&#xE72C;" ToolTip="Özeti yenile" AutomationProperties.Name="Özeti yenile" Style="{StaticResource IconButton}" Command="{Binding LoadDashboardCommand}"/>
+    </StackPanel>
+   </Grid>
+   <Border Style="{StaticResource SubtleCard}" Margin="0,0,0,16" Visibility="{Binding ShowErrorState, Converter={StaticResource BoolVisibility}}">
+    <StackPanel><TextBlock Text="Güncel veriler yüklenemedi" FontWeight="SemiBold" Foreground="{DynamicResource Danger}"/><TextBlock Text="Bağlantınızı kontrol edip özeti yeniden yükleyin. Önceden yüklenen kayıtlar güncel olmayabilir." Style="{StaticResource BodySecondary}" Margin="0,6,0,12"/><Button Content="Tekrar dene" Style="{StaticResource SecondaryButton}" Command="{Binding LoadDashboardCommand}" HorizontalAlignment="Left"/></StackPanel>
+   </Border>
+   <ui:LoadingSkeleton Margin="0,0,0,16" Visibility="{Binding LoadDashboardCommand.IsRunning, Converter={StaticResource BoolVisibility}}"/>
+   <ItemsControl ItemsSource="{Binding UiKpis}" Margin="0,0,0,16">
+    <ItemsControl.ItemsPanel><ItemsPanelTemplate><ui:AdaptiveGrid MinItemWidth="152" MaxColumns="6" Gap="12"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate><DataTemplate>
+     <Border Style="{StaticResource Card}" Padding="14,12" ToolTip="{Binding Change}">
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="28"/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Text="{Binding Value}" FontSize="26" FontWeight="SemiBold"/><TextBlock Text="{Binding Label}" Style="{StaticResource BodySecondary}" FontSize="11" Margin="0,4,0,0" MinHeight="30"/></StackPanel>
+       <TextBlock Grid.Column="1" Text="{Binding Icon}" FontFamily="{StaticResource IconFont}" FontSize="25" Foreground="{DynamicResource MutedText}" Opacity=".65" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+      </Grid>
+     </Border>
+    </DataTemplate></ItemsControl.ItemTemplate>
+   </ItemsControl>
+   <ItemsControl ItemsSource="{Binding QuickAccessItems}" Margin="0,0,0,16" AutomationProperties.Name="Hızlı erişim">
+    <ItemsControl.ItemsPanel><ItemsPanelTemplate><ui:AdaptiveGrid MinItemWidth="116" MaxColumns="6" Gap="10"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate><DataTemplate>
+     <Button Style="{StaticResource SecondaryButton}" MinWidth="0" Padding="10,0" Command="{Binding DataContext.NavigateUiCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Key}" ToolTip="{Binding Label}">
+      <StackPanel Orientation="Horizontal"><TextBlock Text="{Binding Icon}" FontFamily="{StaticResource IconFont}" FontSize="16" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/><TextBlock Text="{Binding QuickLabel}" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel>
+     </Button>
+    </DataTemplate></ItemsControl.ItemTemplate>
+   </ItemsControl>
+   <Grid Margin="0,0,0,16">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Style="{StaticResource Card}" Margin="0,0,16,0">
+     <StackPanel>
+      <DockPanel><TextBlock Text="Son 30 gün" Style="{StaticResource Caption}" DockPanel.Dock="Right"/><TextBlock Text="Talep hareketleri" Style="{StaticResource SectionTitle}"/></DockPanel>
+      <TextBlock Text="Günlük başvuru sayısı" Style="{StaticResource Caption}" Margin="0,4,0,10"/>
+      <ui:RequestTrendChart ItemsSource="{Binding DashboardTrendRows}" Height="224"/>
+      <Expander Header="Günlük değerleri görüntüle" Margin="0,16,0,0" Foreground="{DynamicResource TextSecondary}" FontSize="12">
+       <DataGrid ItemsSource="{Binding DashboardTrendRows}" IsReadOnly="True" MaxHeight="210"><DataGrid.Columns><DataGridTextColumn Header="Tarih" Binding="{Binding Key}" Width="*"/><DataGridTextColumn Header="Başvuru" Binding="{Binding Count}" Width="100"/></DataGrid.Columns></DataGrid>
+      </Expander>
+     </StackPanel>
+    </Border>
+    <Grid Grid.Column="1">
+     <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+      <StackPanel><TextBlock Text="Kategori dağılımı" Style="{StaticResource SectionTitle}"/><TextBlock Text="Hizmet alanlarına göre başvurular" Style="{StaticResource Caption}" Margin="0,4,0,12"/><ui:CategoryDonutChart ItemsSource="{Binding CategoryRows}" MinHeight="144"/></StackPanel>
+     </Border>
+     <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}" Padding="14" Margin="0,0,6,0"><StackPanel><TextBlock Text="ORTALAMA ÇÖZÜM" Style="{StaticResource Caption}" FontSize="10"/><TextBlock Text="{Binding AverageResolution}" FontSize="22" Foreground="{DynamicResource Accent}" Margin="0,6,0,4"/><TextBlock Text="Tamamlanan başvurular" Style="{StaticResource Caption}" FontSize="10"/></StackPanel></Border>
+      <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14" Margin="6,0,0,0"><StackPanel><TextBlock Text="KRİTİK TALEPLER" Style="{StaticResource Caption}" FontSize="10"/><TextBlock Text="{Binding CriticalRequestCount}" FontSize="22" Foreground="{DynamicResource Danger}" Margin="0,6,0,4"/><TextBlock Text="Öncelikli takip gerektiren" Style="{StaticResource Caption}" FontSize="10"/></StackPanel></Border>
+     </Grid>
+    </Grid>
+   </Grid>
+   <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+    <StackPanel>
+     <DockPanel Margin="0,0,0,12"><Button Content="Tüm talepleri aç" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Command="{Binding NavigateUiCommand}" CommandParameter="requests"/><StackPanel><TextBlock Text="Son başvurular" Style="{StaticResource SectionTitle}"/><TextBlock Text="Vatandaşlardan gelen en son kayıtlar" Style="{StaticResource Caption}" Margin="0,4,0,0"/></StackPanel></DockPanel>
+     <DataGrid ItemsSource="{Binding UiRequests}" IsReadOnly="True" MaxHeight="320" RowHeight="48">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Takip no" Binding="{Binding TrackingNumber}" Width="150"/>
+       <DataGridTextColumn Header="Vatandaş" Binding="{Binding Citizen}" Width="*" MinWidth="120"/>
+       <DataGridTextColumn Header="Kategori" Binding="{Binding Category}" Width="120"/>
+       <DataGridTextColumn Header="Mahalle" Binding="{Binding Neighborhood}" Width="130"/>
+       <DataGridTemplateColumn Header="Durum" Width="145"><DataGridTemplateColumn.CellTemplate><DataTemplate><ui:StatusBadge Text="{Binding Status}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+       <DataGridTextColumn Header="Tarih" Binding="{Binding Date}" Width="135"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </StackPanel>
+   </Border>
+   <Grid Margin="0,0,0,16">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Style="{StaticResource Card}" Margin="0,0,16,0"><StackPanel><TextBlock Text="Mahalle özeti" Style="{StaticResource SectionTitle}" Margin="0,0,0,12"/><DataGrid ItemsSource="{Binding DashboardNeighborhoodRows}" IsReadOnly="True" MaxHeight="240" RowHeight="48"><DataGrid.Columns><DataGridTextColumn Header="Mahalle" Binding="{Binding Key}" Width="*"/><DataGridTextColumn Header="Talep" Binding="{Binding Count}" Width="100"/></DataGrid.Columns></DataGrid></StackPanel></Border>
+    <Border Grid.Column="1" Style="{StaticResource Card}"><StackPanel><DockPanel><TextBlock Text="&#xE707;" FontFamily="{StaticResource IconFont}" FontSize="24" Foreground="{DynamicResource Accent}" DockPanel.Dock="Right"/><TextBlock Text="Bayat haritası" Style="{StaticResource SectionTitle}"/></DockPanel><TextBlock Text="Mahalleleri, sokakları ve başvuruların konumlarını harita üzerinden inceleyin." Style="{StaticResource BodySecondary}" Margin="0,16,0,18"/><TextBlock Text="40.642577, 34.258556" Style="{StaticResource Caption}" Margin="0,0,0,18"/><Button Content="Haritayı aç" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Command="{Binding NavigateUiCommand}" CommandParameter="map"/></StackPanel></Border>
+   </Grid>
+   <Border Style="{StaticResource Card}">
+    <StackPanel><TextBlock Text="Son işlemler" Style="{StaticResource SectionTitle}" Margin="0,0,0,16"/>
+     <ItemsControl ItemsSource="{Binding UiActivities}"><ItemsControl.ItemTemplate><DataTemplate><Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition/><ColumnDefinition Width="120"/></Grid.ColumnDefinitions><TextBlock Text="&#xE930;" FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource Accent}" VerticalAlignment="Top" Margin="0,3,0,0"/><StackPanel Grid.Column="1"><TextBlock Text="{Binding Title}" FontWeight="SemiBold"/><TextBlock Text="{Binding Detail}" Style="{StaticResource BodySecondary}" Margin="0,4,0,0"/></StackPanel><TextBlock Grid.Column="2" Text="{Binding Time}" Style="{StaticResource Caption}" HorizontalAlignment="Right"/></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+     <TextBlock Text="Henüz işlem kaydı bulunmuyor." Foreground="{DynamicResource TextSecondary}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding UiActivities.Count}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+    </StackPanel>
+   </Border>
+   <TextBlock Text="Akıllı Bayat · Belediye Yönetim Sistemi" Style="{StaticResource Caption}" FontSize="11" Margin="0,20,0,0"/>
+  </StackPanel>
+ </ScrollViewer>
 </UserControl>

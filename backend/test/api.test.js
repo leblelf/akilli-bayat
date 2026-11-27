@@ -5,6 +5,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 process.env.NODE_ENV = 'test';
 process.env.JWT_ACCESS_SECRET = 'test-access-secret-that-is-long-enough';
 process.env.JWT_REFRESH_SECRET = 'test-refresh-secret-that-is-long-enough';
+process.env.JWT_REFRESH_TTL_DAYS = '30';
 
 let mongo;
 let request;
@@ -47,7 +48,7 @@ describe('Akıllı Bayat API', () => {
       lastName: 'Yılmaz',
       email: 'ahmet@example.com',
       phone: '05321234567',
-      password: 'Guvenli123!',
+      password: 'Guvenli12345!',
     }).expect(201);
     accessToken = response.body.data.accessToken;
     refreshToken = response.body.data.refreshToken;
@@ -202,5 +203,59 @@ describe('Akıllı Bayat API', () => {
     assert.equal(report.body.data.requestTotal, 1);
     assert.equal(report.body.data.citizenTotal, 1);
     assert.equal(report.body.data.contentTotal, 1);
+  });
+
+  it('müdürlüksüz personeli reddeder ve etkin müdürlükle hesabı günceller', async () => {
+    await request.post('/api/admin/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ firstName: 'Yeni', lastName: 'Personel', email: 'yeni@example.com',
+        password: 'GeciciParola123!', role: 'staff', department: null }).expect(400);
+    const created = await request.post('/api/admin/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ firstName: 'Yeni', lastName: 'Personel', email: 'yeni@example.com',
+        password: 'GeciciParola123!', role: 'staff', department: departmentId }).expect(201);
+    const id = created.body.data._id;
+    assert.equal(created.body.data.department._id, departmentId);
+    const updated = await request.patch(`/api/admin/users/${id}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ firstName: 'Güncel', lastName: 'Personel', email: 'guncel@example.com',
+        department: departmentId, role: 'manager', isActive: false }).expect(200);
+    assert.equal(updated.body.data.firstName, 'Güncel');
+    assert.equal(updated.body.data.department._id, departmentId);
+    assert.equal(updated.body.data.role, 'manager');
+    assert.equal(updated.body.data.isActive, false);
+    const list = await request.get('/api/admin/users')
+      .set('Authorization', `Bearer ${adminToken}`).expect(200);
+    assert.equal(list.body.data.find((user) => user._id === id).email, 'guncel@example.com');
+  });
+
+  it('iletişim bilgileri boş birden fazla vatandaş kaydeder ve düzenleme detayını korur', async () => {
+    let citizenId;
+    for (let i = 0; i < 2; i++) {
+      const created = await request.post('/api/admin/citizens')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ firstName: 'Deneme', lastName: 'Vatandaş', neighborhood: 'Test Mahallesi',
+          email: '', phone: '', address: 'Test Sokak No 1' }).expect(201);
+      citizenId = created.body.data._id;
+    }
+    await request.patch(`/api/admin/citizens/${citizenId}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ firstName: 'Düzenlenen', email: 'vatandas@example.com', phone: '05551112233',
+        address: 'Yeni Sokak No 2', isActive: false }).expect(200);
+    const detail = await request.get(`/api/admin/citizens/${citizenId}`)
+      .set('Authorization', `Bearer ${adminToken}`).expect(200);
+    assert.equal(detail.body.data.phone, '05551112233');
+    assert.equal(detail.body.data.address, 'Yeni Sokak No 2');
+    assert.equal(detail.body.data.firstName, 'Düzenlenen');
+    assert.equal(detail.body.data.isActive, false);
+    assert.equal(detail.body.data.passwordHash, undefined);
+    await request.patch(`/api/admin/citizens/${citizenId}`)
+      .set('Authorization', `Bearer ${adminToken}`).send({ email: '', phone: '' }).expect(200);
+    const { User } = await import('../src/models/user.js');
+    const saved = await User.findById(citizenId);
+    assert.equal(saved.email, undefined);
+    assert.equal(saved.phone, undefined);
+    await request.get(`/api/admin/citizens/${citizenId}`)
+      .set('Authorization', `Bearer ${accessToken}`).expect(403);
   });
 });

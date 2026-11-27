@@ -3,13 +3,11 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Akıllı Bayat — Bayat Belediyesi</title>
 <meta name="theme-color" content="#0B2545">
 <meta name="description" content="Çorum Bayat Belediyesi dijital hizmet uygulaması">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#0B2545;
@@ -355,6 +353,8 @@
     .screen-wrap{border-radius:0;}
   }
 </style>
+<link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="citizen-experience.css">
 </head>
 <body>
 
@@ -523,7 +523,7 @@ function render(){
   contentEl.scrollTop = 0;
 
   if(state.screen==='splash'){
-    setTimeout(()=>go('onboarding'), 1600);
+    setTimeout(()=>{if(state.screen==='splash')go('onboarding');}, 1600);
   }
 }
 
@@ -586,7 +586,7 @@ function screenLogin(){
     <div class="field"><label>Şifre</label><input type="password" placeholder="••••••••"></div>
     <div style="text-align:right;margin-bottom:20px;"><span style="font-size:12px;color:var(--blue);font-weight:700;cursor:pointer;">Şifremi unuttum</span></div>
     <button class="pill-btn full" onclick="login()" style="margin-bottom:12px;">Giriş Yap</button>
-    <button class="pill-btn outline full" onclick="biometricLogin()" style="margin-bottom:22px;">Parmak izi ile giriş</button>
+    <button class="pill-btn outline full" onclick="restoreCitizenSession()" style="margin-bottom:22px;">Açık Oturuma Devam Et</button>
     <div style="text-align:center;font-size:12.5px;color:var(--ink-2);">Hesabın yok mu? <span onclick="registerUser()" style="color:var(--blue);font-weight:700;cursor:pointer;">Kayıt Ol</span></div>
   </div>`;
 }
@@ -607,8 +607,8 @@ function screenHome(){
   return `
   <div class="topbar" style="padding-top:14px;">
     <div>
-      <div style="font-size:11.5px;color:var(--ink-2);">26 Temmuz 2026, Pazar</div>
-      <div style="font-size:16.5px;font-weight:700;font-family:'Space Grotesk';">Merhaba, ${state.currentUser?.firstName||'Bayatlı'} 👋</div>
+      <div style="font-size:11.5px;color:var(--ink-2);">${new Date().toLocaleDateString('tr-TR',{dateStyle:'full'})}</div>
+      <div style="font-size:16.5px;font-weight:700;font-family:'Space Grotesk';">Merhaba, ${esc(state.currentUser?.firstName||'Bayatlı')}</div>
     </div>
     <div style="display:flex;gap:8px;">
       <div class="icon-btn" onclick="toggleTheme()">${state.theme==='light'?I.moon:I.sun}</div>
@@ -622,19 +622,19 @@ function screenHome(){
       <div>
         <div style="font-size:11.5px;opacity:.8;">Bayat, Çorum</div>
         <div class="weather-row">
-          <div class="weather-temp">27°</div>
-          <div style="font-size:12px;line-height:1.4;">Parçalı bulutlu<br><span style="opacity:.75;">Nem %38 · Rüzgâr 11km/s</span></div>
+          <div style="font-size:20px;font-weight:700;">Belediyeniz yanınızda</div>
+          <div style="font-size:12px;line-height:1.4;">Talep oluşturun, süreci takip edin.</div>
         </div>
       </div>
-      <div class="badge gold" style="background:rgba(255,255,255,.18);color:#fff;">Tarım: Don uyarısı yok</div>
+      <div class="badge gold" style="background:rgba(255,255,255,.18);color:#fff;">Akıllı Bayat</div>
     </div>
   </div>
 
   <div class="alert-banner">
     ${I.siren}
     <div>
-      <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:2px;">Kritik Duyuru: Planlı su kesintisi</div>
-      <div style="font-size:11.5px;color:var(--ink-2);">27 Temmuz Pazartesi 09:00–14:00 arası Cumhuriyet Mahallesi'nde su kesintisi olacaktır.</div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:2px;">Acil yardım</div>
+      <div style="font-size:11.5px;color:var(--ink-2);">Hayati tehlikede belediye başvurusunu beklemeyin. <a href="tel:112">112 Acil Çağrı</a></div>
     </div>
   </div>
 
@@ -681,8 +681,8 @@ function screenHome(){
   <div class="section-head"><h4>Nöbetçi Eczane</h4></div>
   <div class="list-row" style="border:none;margin:0 4px 10px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);">
     <div class="ic" style="background:var(--green-dim);color:var(--green);">${I.building}</div>
-    <div class="meta"><h5>Bayat Eczanesi</h5><p>Cumhuriyet Cad. No:14 · 08:00–08:00 (nöbetçi)</p></div>
-    <div class="icon-btn" style="box-shadow:none;">${I.phone}</div>
+    <div class="meta"><h5>Güncel Nöbet Listesi</h5><p>Belediyenin yayınladığı güncel kayıtları görüntüleyin.</p></div>
+    <button class="icon-btn" onclick="openModuleContents('pharmacy','Nöbetçi Eczaneler')" aria-label="Nöbetçi eczaneleri aç">${I.chevr}</button>
   </div>
   <div style="height:10px;"></div>
   `;
@@ -700,21 +700,9 @@ const catMap = {
   'Sokak Lambası':'Sokak lambası arızası','Park ve Bahçe':'Park ve bahçe sorunu','Sahipsiz Hayvan':'Sahipsiz veya yaralı hayvan'
 };
 
-const announcements = [
-  {t:'Su kesintisi bilgilendirmesi', d:'Cumhuriyet Mah. planlı bakım çalışması nedeniyle...', cat:'Duyuru', badge:'blue', color:'var(--blue)'},
-  {t:'Kurban Bayramı mesai saatleri', d:'Bayram tatili süresince belediye hizmet saatleri...', cat:'Duyuru', badge:'gold', color:'var(--gold)'},
-  {t:'Yeni park alanı açılışı', d:'Bahçelievler Mahallesinde yeni çocuk parkı hizmete girdi.', cat:'Haber', badge:'green', color:'var(--green)'},
-];
-const events = [
-  {t:'Bayat Kültür ve Sanat Günleri', date:'2 Ağustos', loc:'Belediye Meydanı'},
-  {t:'Çiftçi Bilgilendirme Toplantısı', date:'5 Ağustos', loc:'Ziraat Odası Salonu'},
-  {t:'Geleneksel Yağlı Güreşler', date:'12 Ağustos', loc:'Stadyum'},
-];
-const myRequests = [
-  {id:'BYT-2026-00482', title:'Su Arızası', addr:'Cumhuriyet Mah. 5. Sk.', status:'İşlem devam ediyor', pct:60, cat:'Su arızası'},
-  {id:'BYT-2026-00471', title:'Sokak Lambası Arızası', addr:'Yeni Mah. Okul Cd.', status:'Personel görevlendirildi', pct:40, cat:'Sokak lambası'},
-  {id:'BYT-2026-00459', title:'Yol Bozukluğu', addr:'Bahçelievler Mah.', status:'Tamamlandı', pct:100, cat:'Yol bozukluğu'},
-];
+const announcements = [];
+const events = [];
+const myRequests = [];
 function trackCardHTML(r){
   const color = r.status==='Tamamlandı' ? 'var(--green)' : (r.status==='İşlem devam ediyor' ? 'var(--blue)' : 'var(--gold)');
   return `<div class="track-card" onclick="openTrackingDetail('${r.id}')">
@@ -766,7 +754,8 @@ const categories = [
 , i:I.droplet},{n:'Yol bozukluğu', i:I.road},
   {n:'Kaldırım sorunu', i:I.road},{n:'Çöp toplanmadı', i:I.trash},{n:'Sokak lambası arızası', i:I.bulb},
   {n:'Park ve bahçe sorunu', i:I.tree},{n:'Tabela sorunu', i:I.megaphone},{n:'Sahipsiz veya yaralı hayvan', i:I.paw},
-  {n:'Karla mücadele', i:I.siren},{n:'Diğer', i:I.grid},
+  {n:'Karla mücadele', i:I.siren},{n:'Gürültü şikâyeti', i:I.megaphone},
+  {n:'Zabıta talebi', i:I.building},{n:'Çevre kirliliği', i:I.tree},{n:'Sosyal yardım', i:I.building},{n:'Diğer', i:I.grid},
 ];
 function screenRequest(){
   const f = state.requestFlow;
@@ -779,7 +768,7 @@ function screenRequest(){
   </div>`;
 
   if(f.step===4){
-    const code = f.code || 'BYT-2026-000500';
+    const code = esc(f.code || '');
     return `<div class="topbar"><div></div><div></div></div>
     <div class="success-wrap fade-in">
       <div class="success-check">${I.check}</div>
@@ -802,30 +791,29 @@ function screenRequest(){
     </div>`;
   } else if(f.step===1){
     body = `<div class="form-block">
-      <div class="field"><label>Ad ve Soyad</label><input value="Ahmet Yılmaz"></div>
-      <div class="field"><label>Telefon</label><input value="0532 xxx xx xx"></div>
-      <div class="field"><label>E-posta</label><input value="ahmet@example.com"></div>
-      <div class="field"><label>Mahalle</label><input value="Cumhuriyet Mahallesi"></div>
-      <div class="field"><label>Talep Başlığı</label><input placeholder="Örn: Ana caddede su borusu patladı"></div>
-      <div class="field"><label>Açıklama</label><input placeholder="Detayları yazın..." style="height:70px;"></div>
+      <div class="field"><label>Ad ve Soyad</label><input readonly value="${esc((state.currentUser?.firstName||'')+' '+(state.currentUser?.lastName||''))}"></div>
+      <div class="field"><label>Telefon</label><input readonly value="${esc(state.currentUser?.phone||'')}"></div>
+      <div class="field"><label>E-posta</label><input readonly value="${esc(state.currentUser?.email||'')}"></div>
+      ${requestAddressFields()}
+      <div class="field"><label for="request-title">Talep Başlığı</label><input id="request-title" maxlength="80" oninput="state.requestFlow.title=this.value" value="${esc(f.title||'')}" placeholder="Örn: Ana caddede su borusu patladı"></div>
+      <div class="field"><label for="request-description">Açıklama</label><input id="request-description" maxlength="1000" oninput="state.requestFlow.description=this.value" value="${esc(f.description||'')}" placeholder="Detayları yazın..." style="height:70px;"></div>
     </div>`;
   } else if(f.step===2){
     body = `<div class="form-block">
-      <label style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px;display:block;">Fotoğraf / Video</label>
+      <label style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px;display:block;">Fotoğraf / Belge (JPG, PNG, PDF)</label>
       <div class="upload-row">
         <div class="upload-box">${I.camera}<div>Fotoğraf Çek</div></div>
         <div class="upload-box">${I.image}<div>Galeriden Seç</div></div>
       </div>
-      <div style="display:flex;gap:8px;margin-bottom:18px;">
-        <div style="width:56px;height:56px;border-radius:10px;background:var(--blue-dim);"></div>
-        <div style="width:56px;height:56px;border-radius:10px;background:var(--turq-dim);"></div>
-      </div>
+      <div style="margin-bottom:18px;">${(f.files||[]).map((item,i)=>`<div>${esc(item.file.name)} <button class="pill-btn outline" onclick="removeSelectedFile(${i})">Kaldır</button></div>`).join('')||'Henüz dosya seçilmedi.'}</div>
       <label style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px;display:block;">Konum</label>
       <div class="map-box">
         <svg width="100%" height="100%" viewBox="0 0 300 150"><path d="M0 120 L60 90 L120 115 L180 70 L240 110 L300 85 L300 150 L0 150 Z" fill="#b9d3e6"/></svg>
         <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);color:var(--blue);">${I.pin}</div>
       </div>
       <button class="pill-btn outline full" style="margin-bottom:16px;">${I.pin} Mevcut Konumu Kullan</button>
+      <button class="pill-btn outline full" onclick="selectMapLocation()" style="margin-bottom:16px;">${I.map} Haritayı Aç / Koordinat Gir</button>
+      <p style="font-size:12px;">${Number.isFinite(f.latitude)?'Seçilen konum: '+esc(f.latitude)+', '+esc(f.longitude):'Henüz konum seçilmedi. Konum izni verebilir veya koordinat girebilirsiniz.'}</p>
       <label style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px;display:block;">Aciliyet Seviyesi</label>
       <div class="urgency-row">
         <div class="urg-chip ${f.urgency==='Düşük'?'sel-low':''}" onclick="selectUrgency('Düşük')">Düşük</div>
@@ -837,14 +825,14 @@ function screenRequest(){
     body = `<div class="form-block">
       <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:16px;">
         <div class="summary-row"><span>Kategori</span><span>${f.category||'Su arızası'}</span></div>
-        <div class="summary-row"><span>Ad Soyad</span><span>Ahmet Yılmaz</span></div>
-        <div class="summary-row"><span>Mahalle</span><span>Cumhuriyet Mahallesi</span></div>
+        <div class="summary-row"><span>Ad Soyad</span><span>${esc(state.currentUser?.firstName)} ${esc(state.currentUser?.lastName)}</span></div>
+        <div class="summary-row"><span>Mahalle</span><span>${esc(f.neighborhood)}</span></div>
         <div class="summary-row"><span>Aciliyet</span><span>${f.urgency||'Orta'}</span></div>
         <div class="summary-row" style="border-bottom:none;"><span>Konum</span><span>Seçildi ✓</span></div>
       </div>
       <div class="kvkk-box">
-        <input type="checkbox" checked>
-        <span>Kişisel verilerimin 6698 sayılı KVKK kapsamında işlenmesini kabul ediyorum.</span>
+        <input id="request-consent" type="checkbox">
+        <label for="request-consent">Başvuruyla ilgili aydınlatma metnini okudum. Girdiğim bilgileri kontrol ettim.</label>
       </div>
     </div>`;
   }
@@ -885,7 +873,8 @@ async function nextRequestStep(){
       'Kaldırım sorunu':'sidewalkIssue','Çöp toplanmadı':'garbageNotCollected',
       'Sokak lambası arızası':'streetlightFault','Park ve bahçe sorunu':'parks',
       'Tabela sorunu':'signage','Sahipsiz veya yaralı hayvan':'strayAnimal',
-      'Karla mücadele':'snowRemoval','Diğer':'other'
+      'Karla mücadele':'snowRemoval','Gürültü şikâyeti':'noise','Zabıta talebi':'municipalPolice',
+      'Çevre kirliliği':'environment','Sosyal yardım':'socialAid','Diğer':'other'
     };
     const payload={
       clientRequestId:f.clientRequestId||(f.clientRequestId=crypto.randomUUID()),
@@ -988,17 +977,7 @@ function screenTrackingDetail(){
 function dateFor(i){ const days=['22 Tem','22 Tem','23 Tem','23 Tem','24 Tem','—']; return days[i]; }
 
 /* ============ BİLDİRİMLER ============ */
-const notifications = [
-  {g:'Bugün', items:[
-    {t:'Başvurunuz güncellendi', d:'BYT-2026-00482 durumu "İşlem devam ediyor" olarak güncellendi.', icon:I.search, color:'var(--blue)'},
-    {t:'Su kesintisi uyarısı', d:'Yarın 09:00-14:00 arası planlı su kesintisi.', icon:I.droplet, color:'var(--earth)'},
-  ]},
-  {g:'Bu Hafta', items:[
-    {t:'Yeni duyuru', d:'Bayram mesai saatleri yayınlandı.', icon:I.megaphone, color:'var(--gold)'},
-    {t:'Etkinlik hatırlatıcı', d:'Kültür ve Sanat Günleri 2 gün sonra başlıyor.', icon:I.calendar, color:'var(--green)'},
-    {t:'Tarım uyarısı', d:'Bu gece don riski bulunmaktadır, ürünlerinizi koruyunuz.', icon:I.wheat, color:'var(--green)'},
-  ]},
-];
+const notifications = [];
 function screenNotifications(){
   return `
   <div class="topbar"><h3 style="font-size:19px;">Bildirimler</h3><div onclick="markAllRead()" style="font-size:12px;color:var(--blue);font-weight:700;cursor:pointer;">Tümünü Okundu İşaretle</div></div>
@@ -1020,9 +999,9 @@ function screenProfile(){
   return `
   <div class="topbar"><h3 style="font-size:19px;">Profil</h3><div class="icon-btn" onclick="toggleTheme()">${state.theme==='light'?I.moon:I.sun}</div></div>
   <div class="profile-head">
-    <div class="avatar">${initials}</div>
-    <h3 style="font-size:17px;">${user.firstName||'Akıllı'} ${user.lastName||'Bayat'}</h3>
-    <p style="font-size:12.5px;color:var(--ink-2);margin:4px 0 0;">${user.neighborhood||'Bayat'} · Çorum</p>
+    <div class="avatar">${esc(initials)}</div>
+    <h3 style="font-size:17px;">${esc(user.firstName||'Akıllı')} ${esc(user.lastName||'Bayat')}</h3>
+    <p style="font-size:12.5px;color:var(--ink-2);margin:4px 0 0;">${esc(user.neighborhood||'Bayat')} · Çorum</p>
   </div>
   <div class="section-head"><h4>Hesap</h4></div>
   ${menuRow(I.user,'Kişisel Bilgileri Güncelle','edit-profile')}
@@ -1048,7 +1027,7 @@ function screenProfile(){
   ${menuRow(I.phone,'İletişim ve Destek')}
   <div class="menu-row" style="color:#c0392b;" onclick="logoutUser()"><div class="ic" style="background:#fbe3e3;color:#c0392b;">${I.logout}</div><span style
 ="color:#c0392b;">Çıkış Yap</span></div>
-  <div style="text-align:center;padding:20px;font-size:11px;color:var(--ink-2);">Akıllı Bayat v1.0.0 · Çorum Bayat Belediyesi</div>
+  <div style="text-align:center;padding:20px;font-size:11px;color:var(--ink-2);">Akıllı Bayat v1.5.0 · Çorum Bayat Belediyesi</div>
   `;
 }
 function menuRow(icon,label,dest){
@@ -1073,7 +1052,7 @@ function screenAssistant(){
   </div>
   <div class="chat-wrap" style="height:calc(100% - 60px);">
     <div class="chat-log" id="chatLog">
-      ${chatHistory.map(m=>`<div class="msg ${m.who}">${m.t}</div>`).join('')}
+      ${chatHistory.map(m=>`<div class="msg ${m.who==='user'?'user':'bot'}">${esc(m.t)}</div>`).join('')}
     </div>
     <div class="quick-replies">
       <div class="qr-chip" onclick="sendQuick('Başvuru durumumu öğrenmek istiyorum')">Başvuru durumu</div>
@@ -1115,7 +1094,7 @@ function openDetail(t,cat){ detailInfo={t,cat}; go('detail'); }
 async function openContent(id){
   try{
     const item=await api.contentDetail(id);
-    detailInfo={t:item.title,cat:contentTypeLabel(item.type),id:item._id,body:item.body||item.summary||'',date:item.publishAt};
+    detailInfo={t:item.title,cat:contentTypeLabel(item.type),id:item._id,body:item.body||item.summary||'',date:item.publishAt,sourceUrl:item.source?.url,coverImageUrl:item.coverImageUrl,gallery:item.gallery};
     go('detail');
   }catch(error){showToast(error.message);}
 }
@@ -1127,13 +1106,14 @@ function screenDetail(){
   </div>
   <div class="detail-hero"><div style="color:var(--blue);width:56px;height:56px;">${I.megaphone}</div></div>
   <div style="padding:18px 20px;">
-    <span class="badge blue">${detailInfo.cat}</span>
-    <h2 style="font-size:19px;margin:10px 0 6px;">${detailInfo.t}</h2>
-    <div style="font-size:11.5px;color:var(--ink-2);margin-bottom:16px;">26 Temmuz 2026 · Bayat Belediyesi</div>
+    <span class="badge blue">${esc(detailInfo.cat)}</span>
+    <h2 style="font-size:19px;margin:10px 0 6px;">${esc(detailInfo.t)}</h2>
+    <div style="font-size:11.5px;color:var(--ink-2);margin-bottom:16px;">${detailInfo.date?new Date(detailInfo.date).toLocaleDateString('tr-TR'):'Bayat Belediyesi'}</div>
     <p style="font-size:13px;line-height:1.7;color:var(--ink);">
-      ${detailInfo.body||'Bu içerik için ayrıntılı açıklama henüz yayınlanmadı.'}
+      ${esc(detailInfo.body||'Bu içerik için ayrıntılı açıklama henüz yayınlanmadı.')}
     </p>
     <div class="meander" style="margin:18px 0;"></div>
+    ${typeof officialSourceLink==='function'?officialSourceLink(detailInfo.sourceUrl):''}
     <button class="pill-btn full" onclick="go('hizmetler')">Hizmetlere Dön</button>
   </div>`;
 }
@@ -1161,6 +1141,7 @@ function esc(value){
 const requestStatusMeta={
   received:['Başvuru alındı',12],underReview:['İnceleniyor',25],forwarded:['İlgili müdürlüğe iletildi',40],
   assigned:['Personel görevlendirildi',55],inProgress:['İşlem devam ediyor',75],completed:['Tamamlandı',100],
+  needsInfo:['Ek bilgi bekleniyor',45],resolved:['Çözüm sağlandı',90],
   rejected:['Reddedildi',100],cancelled:['İptal edildi',100]
 };
 function contentTypeLabel(type){
@@ -1200,7 +1181,7 @@ async function login(){
   const button=[...document.querySelectorAll('.auth button')].find(x=>x.textContent.includes('Giriş Yap'));
   if(button){button.disabled=true;button.textContent='Giriş yapılıyor…';}
   try{
-    const user=await api.login(fields[0].value.trim(),fields[1].value);
+    const user=await api.login(fields[0].value.trim(),fields[1].value,Boolean(document.getElementById('citizen-remember')?.checked));
     state.currentUser=user;
     sessionStorage.setItem('akilli-bayat-session','active');
     await loadCitizenData();
@@ -1260,13 +1241,15 @@ async function logoutUser(){
   state.currentUser=null;state.screen='login';render();
 }
 async function loadPublicData(){
+  state.publicLoadState='loading';
   try{
     const data=await api.publicHome();
     const announcementItems=[...(data.announcement||[]),...(data.news||[])].map(mapContent);
-    if(announcementItems.length)announcements.splice(0,announcements.length,...announcementItems);
+    announcements.splice(0,announcements.length,...announcementItems);
     const eventItems=(data.event||[]).map(mapContent);
-    if(eventItems.length)events.splice(0,events.length,...eventItems);
-  }catch(error){console.warn('Kamu içerikleri çevrimdışı:',error.message);}
+    events.splice(0,events.length,...eventItems);
+    state.publicLoadState='ready';
+  }catch(error){state.publicLoadState='error';console.warn('Kamu içerikleri çevrimdışı:',error.message);}
 }
 async function loadCitizenData(){
   if(!api.hasSession())return;
@@ -1366,5 +1349,20 @@ render();
 syncRemoteData();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
+<script src="official-site.js"></script>
+<script src="functional-flows.js"></script>
+<script src="premium.js"></script>
+<script src="citizen-experience.js"></script>
+<script src="shared-connection.js"></script>
+<link rel="stylesheet" href="platform.css">
+<script src="platform-i18n.js"></script>
+<script src="platform.js"></script>
+<script src="platform-account.js"></script>
+<link rel="stylesheet" href="leaflet.css">
+<script src="leaflet.js"></script>
+<script src="qrcode.js"></script>
+<script src="platform-map.js"></script>
+<script src="platform-surveys.js"></script>
+<script src="platform-content.js"></script>
 </body>
 </html>

@@ -1,12 +1,13 @@
 import { connectDatabase, disconnectDatabase } from '../config/database.js';
 import { User } from '../models/user.js';
+import { strongPasswordSchema } from '../services/password-policy.js';
 
 const email = process.env.BOOTSTRAP_ADMIN_EMAIL?.trim().toLowerCase();
 const password = process.env.BOOTSTRAP_ADMIN_PASSWORD;
 const firstName = process.env.BOOTSTRAP_ADMIN_FIRST_NAME || 'Sistem';
 const lastName = process.env.BOOTSTRAP_ADMIN_LAST_NAME || 'Yöneticisi';
 
-if (!email || !password || password.length < 12) {
+if (!email || strongPasswordSchema.required().validate(password).error) {
   throw new Error(
     'BOOTSTRAP_ADMIN_EMAIL ve en az 12 karakterli '
     + 'BOOTSTRAP_ADMIN_PASSWORD tanımlanmalıdır.',

@@ -1,0 +1,23 @@
+AKILLI BAYAT @VERSION@ — İZOLE DEMO TESLİMİ
+
+SUNUM ICIN: 08_Demo\AkilliBayatDemo.exe (konsolsuz Windows baslaticisi)
+Alternatif demo kurulumu: 01_Windows_Kurulum\AkilliBayatDemoSetup-@VERSION@.exe
+Normal istemci kurulumu demo sunucusunu baslatmaz. Demo kurulumunu normal uygulama guncellemesiyle karistirmayin.
+
+Node.js, MongoDB Server ve WebView2 gereklidir. Bu bilgisayarda mevcut runtimelar kullanilir; baska bilgisayarda once 04_Belgeler\03_KURULUM.md dosyasini okuyun.
+Backend bagimliliklari demo klasorune hazirlanmistir. Ilk acilista 1.415 kurgusal kayit ve rastgele parolalar olusur.
+Demo hesaplari: 08_Demo\demo\.runtime\demo-accounts.json
+Bu dosya ilk acilista olusur; yalniz yerel kullanici ve SYSTEM erisebilir. Parolalari kaynak koduna veya herkese acik arsive eklemeyin.
+
+Demo: API 4100, MongoDB 47117, ayri akilli_bayat_demo_v270 veritabani.
+Mevcut gercek uygulamanin 4000 baglantisi, ayarlari ve kayitlari degistirilmez.
+Pencere kapaninca demo sunucusu kapanir. Gerekirse 08_Demo\demo\DURDUR.cmd.
+
+04_Belgeler: Turkce 15 belge; demo senaryosu, kurulum, roller, testler ve eksik/kabul matrisi.
+06_Test_Kanitlari: bu kaynak surumunun otomatik test loglari.
+DOSYA_DOGRULAMA.json: dosya boyutlari ve SHA256 degerleri.
+
+BU PAKET URETIM ONAYI DEGILDIR.
+Kurumsal HTTPS sunucusu, imza sertifikasi, AV/SMS/push saglayicilari, tam yedek/restore ve kalan ozelliklerin kabul islemleri gereklidir.
+Kurulum ve guncelleme dosyalari kurumsal kod imzali yayini temsil etmez.
+Harita zemini internet gerektirir. PWA native Android/iOS uygulamasi degildir.

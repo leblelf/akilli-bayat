@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const runtime = path.resolve(process.env.AKILLI_BAYAT_DEMO_HOME || path.join(path.dirname(fileURLToPath(import.meta.url)), '.runtime'));
+const owner = JSON.parse(await fs.readFile(path.join(runtime, 'demo-owner.json'), 'utf8'));
+if (owner.application !== 'akilli-bayat-demo-v270' || (await fs.lstat(runtime)).isSymbolicLink()) throw new Error('Demo sahiplik doğrulaması başarısız.');
+const { control } = JSON.parse(await fs.readFile(path.join(runtime, 'private-config.json'), 'utf8'));
+if (!control) throw new Error('Demo kontrol anahtarı eksik.');
+const response = await fetch('http://127.0.0.1:4100/__demo/stop', { method: 'POST', headers: { 'X-Demo-Control': control }, signal: AbortSignal.timeout(10000) });
+if (!response.ok) throw new Error('Demo güvenli durdurma reddedildi.');
+console.log('Demo API ve ayrı MongoDB örneği güvenli biçimde durduruluyor.');

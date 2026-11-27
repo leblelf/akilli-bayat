@@ -1,0 +1,20 @@
+AKILLI BAYAT — ORTAK MOBİL + YÖNETİM SUNUMU
+Mobil 1.1.0-demo / Yönetici 2.7.4
+
+1. Akıllı Bayat Yönetim uygulamasını açık tutun.
+2. Masaüstündeki Akıllı Bayat Ortak Mobil kısayolunu açın.
+3. Telefon aynı Wi-Fi ağında olsun. Ekranda gösterilen telefon adresini kullanın.
+4. Android güncellemesi: 01_Android / Akilli-Bayat-Vatandas-Demo-1.1.0.apk
+5. Mobilde Kayıt Ol ile ayrı bir demo vatandaş hesabı oluşturun.
+6. Mobil başvuru gönderin; masaüstünde Vatandaş Talepleri → Yenile ile bulun.
+7. Masaüstünde atama/durum/mesaj işlemi yapın; mobilde Yenile ile sonucu görün.
+
+Mevcut yönetici hesabı ve veriler silinmez. Eski çevrimdışı prototip hesabı burada
+geçerli değildir. Bağlantısız prototip kayıtları ortak sisteme aktarılmaz.
+
+Bu yerel HTTP sunumudur. Gerçek kişisel bilgi veya gerçek hesap parolası girmeyin.
+Telefon adresi hazırlık sırasında http://192.168.1.3:4188 idi; güncel adres için
+başlatıcının bağlantı ekranına bakın. İnternete port açmayın.
+
+Detaylar: 03_Kilavuzlar / ORTAK_MOBIL_SUNUM.md
+Başlatıcı: 02_Bilgisayar / BayatMobilSunum.exe --shared

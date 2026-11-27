@@ -13,6 +13,12 @@ public static class BackendLauncher
 
     public static async Task<bool> EnsureStartedAsync()
     {
+        // Üretim masaüstü yalnızca merkezi API istemcisidir. Yerel API ve Mongo
+        // geliştirme amacıyla açıkça etkinleştirilmedikçe başlatılmaz.
+        if (!ClientSecurityPolicy.LocalDevelopmentEnabled) return true;
+        var endpoint = ClientSecurityPolicy.ValidateApiAddress(
+            ClientSecurityPolicy.ConfiguredApiAddress);
+        if (!endpoint.IsLoopback || endpoint.Port != ApiPort) return true;
         if (await IsListeningAsync()) return true;
 
         var backendDirectory = FindBackendDirectory();
@@ -22,7 +28,7 @@ public static class BackendLauncher
         if (!await IsPortListeningAsync(MongoPort) && !await StartMongoAsync())
             return false;
 
-        await RunAdminSeedAsync(nodeExecutable, backendDirectory);
+        // İlk yönetici kurulumu ayrı ve operatör tarafından yürütülen bir adımdır.
 
         try
         {
@@ -54,7 +60,7 @@ public static class BackendLauncher
 
     private static string? FindBackendDirectory()
     {
-        var configured = Environment.GetEnvironmentVariable("AKILLI_BAYAT_BACKEND_DIR");
+        var configured = ClientSecurityPolicy.Setting("AKILLI_BAYAT_BACKEND_DIR");
         var candidates = new[]
         {
             configured,

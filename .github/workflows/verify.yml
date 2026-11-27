@@ -1,0 +1,36 @@
+name: Source, security and integration verification
+on:
+  pull_request:
+  push:
+    branches: [main, master, 'codex/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: npm ci
+        working-directory: backend
+      - run: npm audit --audit-level=moderate
+        working-directory: backend
+      - run: node verification/check-source.mjs
+      - name: Prepare verified MongoDB backup tools
+        shell: pwsh
+        run: ./verification/prepare-database-tools.ps1 -Destination "$env:RUNNER_TEMP/bayat-db-tools"
+      - run: npm test
+        working-directory: backend
+      - run: dotnet build admin_desktop/AkilliBayatAdmin.csproj -c Release
+      - run: npm run test:desktop
+        working-directory: backend

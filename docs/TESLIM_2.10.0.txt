@@ -1,0 +1,96 @@
+AKILLI BAYAT — SUNUM TESLİMİ
+24 Kasım 2026 · Windows/API 2.10.0 · Android 1.5.0-demo (sürüm kodu 6)
+
+KAPSAM
+Bu paket kurumsal canlı hizmet değil, birbirine bağlı yönetici ve vatandaş
+uygulamalarının sunum sürümüdür. Kurumsal HTTPS sunucu adresi henüz yoktur.
+Önceki 2.8.0/2.9.0 akışları korunur. Kurulu uygulama verileri, demo veritabanı
+ve mevcut oturum dosyaları güncelleme sırasında sıfırlanmaz.
+
+BU TESLİMDE EKLENEN / DÜZELTİLENLER
+- Yeni tarayıcı/cihaz girişi, beş başarısız parola denemesiyle oluşan geçici
+  kilit ve yenileme anahtarının tekrar kullanımı için kalıcı hesap uyarısı.
+  İlk giriş veya yalnız IP değişikliği yeni cihaz uyarısı üretmez. Tarayıcı
+  bilgisi güvenlik ipucudur; doğrulanmış cihaz kimliği veya konum değildir.
+- Uyarılar altı dilde hazırlanır; parola, anahtar, tam cihaz bilgisi ve IP
+  bildirim metnine yazılmaz. Aynı olay tekrar bildirim oluşturmaz. E-posta
+  ve push yalnız kanal izni varsa kuyruğa alınır; demo dışarı ileti göndermez.
+- Başvuru onay kutusunun etiketi, filtre düğmelerinin ARIA durumları ve
+  profil anahtarlarının erişilebilir adları düzeltildi. İçerik filtreleri
+  klavye ile kullanılan basılı düğme gruplarıdır; eksik ARIA sekmesi değildir.
+- Ana gezinme, giriş, başvuru kategorileri, adres alanları, profil ve harita
+  kumandalarının altı dilli sözlüğü genişletildi. Kullanıcının yazdıkları ve
+  belediyenin yayımladığı içerik başlıkları arayüz sözlüğüyle değiştirilmez.
+  Bozuk yerel tercih kaydı ve geçersiz tarih arayüzü artık durdurmaz.
+- Haritada hizmet türü ve mahalle filtreleri birlikte çalışır. Yakındakiler
+  sıralaması seçili filtreyi korur. Harita zemini ve konum izni kullanıcı
+  eyleminden önce istenmez; vatandaşların özel başvuruları gösterilmez.
+- Web push kilit ekranı bildirimi altı dilde genel metin kullanır. Uygulama
+  kapalıyken bildirime basıldığında giriş sonrası bildirim merkezine geçilir.
+
+SUNUM İÇİN
+1. Masaüstündeki Akıllı Bayat yönetici kısayolunu açın.
+2. 06_Ortak_Mobil içindeki ortak mobil sunumu açın; bilgisayar ve Android
+   aynı güvenilir özel Wi-Fi ağında olmalıdır. Genel ağa hizmet açmayın.
+3. Android için bu klasörün 01_Kurulum bölümündeki 1.5.0-demo APK'yı kullanın.
+   Önceki APK aynı demo imzasını taşıyorsa üzerine güncellenebilir.
+4. Vatandaş hesabından mahalle/sokak seçerek talep oluşturun. Yönetici
+   talepten müdürlük/personel ataması ve durum güncellemesi yapsın.
+5. Vatandaşta süreç ve yanıtı kontrol edin. Anket yanıtını yönetici sonuç
+   ekranında, randevuyu yönetici kontenjan listesinde karşılaştırın.
+6. Profil düzenleme/fotoğraf, bildirim tercihleri, arama-sayfalama,
+   harita filtreleri ve açık/koyu tema geçişlerini gösterin.
+
+Offline prototip ile ortak mobil sunum farklıdır. Offline prototip kendi
+cihazında örnek veri kullanır; yöneticiye veri aktardığı iddia edilmez.
+Demo kimlik doğrulaması gerçek e-posta veya resmî kimlik doğrulaması değildir.
+Kurgusal kayıtlar kullanın. APK ve Windows kurulumu üretim mağaza imzası değildir.
+
+TEST KANITLARI
+03_Test_Kanitlari altında backend test günlüğü, gerçek yerel API ile mobil
+tarayıcı akışları, offline prototip akışları, Android derleme/lint/imza ve
+Windows derleme çıktıları bulunur. Test veritabanları geçicidir; kurulu
+sunum veritabanına test verisi eklenmez. accessibility.json ekran/tema bazlı
+otomatik kuralları ve elle inceleme gerektiren noktaları içerir.
+Otomatik test başarısı WCAG sertifikası veya ekran okuyucu kabulü değildir.
+Otomatik tarama: axe-core; referans https://github.com/dequelabs/axe-core
+ARIA referansı: https://www.w3.org/WAI/ARIA/apg/
+DOSYA_DOGRULAMA.json SHA-256 bütünlük kontrolüdür, yayıncı imzası değildir.
+
+GÜVENLİK / GÜNCELLEME
+Sunum sırları kaynak arşivinde ve kurulumda yer almaz. Kurulu yerel demo,
+özel .runtime alanını kullanır. Güncelleme öncesi yalnız bilgisayar sahibi
+ve SYSTEM erişimli yedek alınır. Yedek kişisel/gizli veri içerebilir; sunum
+klasörüne veya GitHub'a yüklemeyin. Açık oturumun sürmesi, güvenlik süresi
+dolması veya sunucunun oturumu iptal etmesi durumlarını geçersiz kılmaz.
+
+CANLIYA GEÇMEDEN ÖNCE — TAMAMLANMIŞ GİBİ SUNULMAMALI
+A. Kurum/hesap/altyapı gerektirenler
+   Kurumsal HTTPS alan adı, sertifika ve güvenilir ters vekil; MongoDB TLS,
+   erişim hesapları, yedekleme/geri yükleme denemesi; SMS, e-posta ve push
+   hesapları; resmî e-Devlet/ödeme yetkileri; doğrulanmış belediye içerikleri;
+   KVKK metinleri, saklama/imha süreleri ve açık rıza metinlerinin onayı;
+   Windows yayıncı sertifikası ve Android üretim imzası.
+B. Ek geliştirme / kabul gerektirenler
+   Google/Apple OIDC hesap bağlama ve sağlayıcıya bağlı CAPTCHA tamamlanmadı.
+   Native FCM/APNs ve sağlayıcı teslim webhook'ları tamamlanmadı. Web push
+   altyapısı testlidir, gerçek telefona teslim kabulü yapılmadı.
+   Eski ekranların bütün açıklamaları, mail şablonları ve kurumsal içerikler
+   için eksiksiz altı dil kabulü henüz yapılmadı; çevrilmemiş metinler vardır.
+   Kapsamlı ekran okuyucu/klavye ve fiziksel Android kamera, dosya, offline,
+   izin ve zayıf ağ kabulü gerekir. Resmî ödeme ve yetkili AI sağlayıcısı yoktur.
+   Uygulama bunları gerçek işlem gibi göstermemelidir; sınırlar arayüzde belirtilir.
+
+iOS / MAĞAZA DAĞITIM PLANI
+- Mevcut PWA önce kurum HTTPS adresinde iPhone Safari üzerinde doğrulanmalı.
+- Native iOS istemcisi için macOS/Xcode, Apple Developer kurum hesabı,
+  sabit bundle ID ve kurumun onayladığı dağıtım kanalı gerekir.
+- WebView kabuğu veya native istemci seçimi ayrıca yapılmalı; mevcut Android
+  APK iOS kurulumu değildir. Bu teslimde IPA üretilmemiştir.
+- Kamera/konum/fotoğraf açıklamaları, güvenli oturum saklama, dosya indirme,
+  erişilebilirlik, APNs, hesap silme ve mağaza gizlilik beyanları hazırlanmalı.
+- TestFlight ile fiziksel cihazlarda giriş/yenileme, başvuru, anket, randevu,
+  izin reddi, offline ve arka plandan dönüş senaryoları kabul edilmelidir.
+
+Bu çalışma otomatik GitHub yayını veya kurumsal canlıya geçiş yapmaz.
+Kalan maddelerin tamamı yalnız bir sunucu adresi girilerek bitmez.

@@ -1,7 +1,5 @@
 using System.Collections.ObjectModel;
-using System.IO;
 using System.Net.Http;
-using System.Text.Json;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -10,19 +8,15 @@ using AkilliBayatAdmin.Services;
 
 namespace AkilliBayatAdmin.ViewModels;
 
-public partial class MainViewModel : ObservableObject
+public partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly ApiClient _api = new();
     private readonly UpdateService _updates = new();
     private AdminUser? _user;
     private UpdateInfo? _availableUpdate;
-    private string _currentModule = "announcements";
-    private readonly string _moduleStorePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "AkilliBayat", "module-records.json");
-    private Dictionary<string, List<string>> _moduleRecords = [];
+    public TransientNotice ThemeNotice { get; } = new();
 
-    [ObservableProperty] private string identifier = "admin@akillibayat.gov.tr";
+    [ObservableProperty] private string identifier = "";
     [ObservableProperty] private string errorMessage = "";
     [ObservableProperty] private string loginButtonText = "Giriş Yap";
     [ObservableProperty] private bool rememberMe = true;
@@ -60,6 +54,8 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private DepartmentDto? requestDepartment;
     [ObservableProperty] private AdminUser? selectedAdminUser;
     [ObservableProperty] private DepartmentDto? selectedDepartment;
+    [ObservableProperty] private AdminUser? selectedCitizen;
+    [ObservableProperty] private NeighborhoodDto? selectedNeighborhood;
     [ObservableProperty] private OptionItem selectedRoleOption =
         new("staff", "Personel");
     [ObservableProperty] private string newFirstName = "";
@@ -68,6 +64,23 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string newPassword = "";
     [ObservableProperty] private string newDepartmentName = "";
     [ObservableProperty] private string newDepartmentCode = "";
+    [ObservableProperty] private string personNeighborhood = "";
+    [ObservableProperty] private string neighborhoodName = "";
+    [ObservableProperty] private string neighborhoodDistrict = "Bayat";
+    [ObservableProperty] private string neighborhoodCity = "Çorum";
+    [ObservableProperty] private string streetName = "";
+    [ObservableProperty] private string citizenFirstName = "";
+    [ObservableProperty] private string citizenLastName = "";
+    [ObservableProperty] private string citizenEmail = "";
+    [ObservableProperty] private string citizenPhone = "";
+    [ObservableProperty] private string citizenNeighborhood = "";
+    [ObservableProperty] private string citizenAddress = "";
+    [ObservableProperty] private string managementMessage = "";
+    [ObservableProperty] private bool personIsActive = true;
+    [ObservableProperty] private bool citizenIsActive = true;
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveCitizenCommand))]
+    private bool isCitizenLoading;
     [ObservableProperty] private string profileFirstName = "";
     [ObservableProperty] private string profileLastName = "";
     [ObservableProperty] private string profileEmail = "";
@@ -82,13 +95,14 @@ public partial class MainViewModel : ObservableObject
     public ObservableCollection<MunicipalityRequestDto> Requests { get; } = [];
     public ObservableCollection<AdminUser> AdminUsers { get; } = [];
     public ObservableCollection<DepartmentDto> Departments { get; } = [];
+    public ObservableCollection<NeighborhoodDto> Neighborhoods { get; } = [];
+    public ObservableCollection<AdminUser> Citizens { get; } = [];
     public ObservableCollection<AdminUser> StaffUsers { get; } = [];
-    public ObservableCollection<string> GenericItems { get; } = [];
     public IReadOnlyList<OptionItem> AdminRoleOptions { get; } =
     [
         new("superAdmin", "Süper Yönetici"), new("president", "Belediye Başkanı"),
         new("vicePresident", "Başkan Yardımcısı"), new("manager", "Müdür"),
-        new("staff", "Personel"), new("mukhtar", "Muhtar")
+        new("staff", "Personel"), new("mukhtar", "Muhtar"), new("receptionist", "Danışma Personeli"), new("registry", "Evrak Kayıt Personeli"), new("readOnly", "Salt Okunur"), new("auditor", "Denetçi")
     ];
     public IReadOnlyList<OptionItem> StatusOptions { get; } =
     [
@@ -97,6 +111,8 @@ public partial class MainViewModel : ObservableObject
         new("forwarded", "Müdürlüğe Yönlendirildi"),
         new("assigned", "Personel Atandı"),
         new("inProgress", "İşlem Devam Ediyor"),
+        new("needsInfo", "Ek Bilgi Bekleniyor"),
+        new("resolved", "Çözüm Sağlandı"),
         new("completed", "Tamamlandı"), new("rejected", "Reddedildi"),
         new("cancelled", "İptal Edildi")
     ];
@@ -122,12 +138,19 @@ public partial class MainViewModel : ObservableObject
     public string UserDisplayName => _user is null ? "" : $"{_user.FirstName} {_user.LastName}";
     public string RoleLabel => RoleLabels.GetValueOrDefault(_user?.Role ?? "", _user?.Role ?? "");
     public string ThemeButtonText => IsLightTheme ? "Koyu Moda Geç" : "Açık Moda Geç";
+    public bool IsServerConfigured
+    {
+        get { try { ClientSecurityPolicy.ValidateApiAddress(ClientSecurityPolicy.ConfiguredApiAddress); return true; } catch (InvalidOperationException) { return false; } }
+    }
+    public bool CanAssignRequests => _user?.Role is "superAdmin" or "president" or "vicePresident" or "manager";
+    public bool CanUpdateRequests => CanAssignRequests || _user?.Role == "staff";
 
     private static readonly Dictionary<string, string> RoleLabels = new()
     {
         ["superAdmin"] = "Süper Admin", ["president"] = "Belediye Başkanı",
         ["vicePresident"] = "Başkan Yardımcısı", ["manager"] = "Müdür",
         ["staff"] = "Personel", ["mukhtar"] = "Muhtar",
+        ["receptionist"] = "Danışma Personeli", ["registry"] = "Evrak Kayıt Personeli", ["readOnly"] = "Salt Okunur", ["auditor"] = "Denetçi",
     };
     private static readonly Dictionary<string, string> StatusLabels = new()
     {
@@ -186,15 +209,26 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(ExtrasVisibility)); OnPropertyChanged(nameof(ProfileVisibility));
     }
     partial void OnIsLightThemeChanged(bool value) => OnPropertyChanged(nameof(ThemeButtonText));
+    partial void OnErrorMessageChanged(string value)
+    {
+        if (IsLoggedIn && !string.IsNullOrWhiteSpace(value)) { ToastMessage = value; IsToastVisible = true; }
+        if (IsLoggedIn && CurrentViewKind == "management" && !string.IsNullOrWhiteSpace(value))
+            ManagementMessage = value;
+    }
     partial void OnIsEditorOpenChanged(bool value) =>
         OnPropertyChanged(nameof(EditorVisibility));
     partial void OnSelectedAdminUserChanged(AdminUser? value)
     {
         if (value is null) return;
+        NewFirstName = value.FirstName; NewLastName = value.LastName;
+        NewEmail = value.Email; NewPassword = ""; PersonIsActive = value.IsActive;
+        PersonNeighborhood = value.Neighborhood;
+        ManagementMessage = "Seçilen personelin bilgilerini düzenleyip Değişiklikleri Kaydet düğmesine basın.";
         SelectedRoleOption = AdminRoleOptions.First(
             option => option.Key == value.Role);
         SelectedDepartment = Departments.FirstOrDefault(
             department => department.Id == value.Department?.Id);
+        RefreshManagedDepartmentChoices();
     }
 
     public async Task LoginAsync(string password)
@@ -205,11 +239,15 @@ public partial class MainViewModel : ObservableObject
         {
             ErrorMessage = "";
             LoginButtonText = "Giriş yapılıyor…";
-            _user = await _api.LoginAsync(Identifier.Trim(), password, RememberMe);
-            IsLoggedIn = true;
-            NotifyRoleProperties();
-            await LoadDashboardAsync();
-            await CheckForUpdatesAsync();
+            var result = await _api.BeginLoginAsync(Identifier.Trim(), password, RememberMe);
+            if (result.MfaRequired)
+            {
+                _mfaChallenge = result.ChallengeToken;
+                IsMfaChallengePending = true;
+                ErrorMessage = "Doğrulayıcı uygulamanızdaki kodu veya bir kurtarma kodunu girin.";
+                return;
+            }
+            await FinishLoginAsync(result.User);
         }
         catch (Exception error) { ErrorMessage = error.Message; }
         finally { LoginButtonText = "Giriş Yap"; }
@@ -222,11 +260,8 @@ public partial class MainViewModel : ObservableObject
         {
             LoginButtonText = "Oturum açılıyor…";
             _user = await _api.RestoreSessionAsync();
-            IsLoggedIn = true;
             RememberMe = true;
-            NotifyRoleProperties();
-            await LoadDashboardAsync();
-            await CheckForUpdatesAsync();
+            await FinishLoginAsync(_user);
         }
         catch (HttpRequestException)
         {
@@ -238,7 +273,7 @@ public partial class MainViewModel : ObservableObject
         }
         catch
         {
-            await _api.LogoutAsync();
+            _api.ForgetLocalSession();
             ErrorMessage = "Kayıtlı oturumun süresi doldu. Lütfen tekrar giriş yapın.";
         }
         finally { LoginButtonText = "Giriş Yap"; }
@@ -270,8 +305,22 @@ public partial class MainViewModel : ObservableObject
             UiKpis.Add(new("Tamamlanan", Count("completed").ToString("N0"), "Çözüme ulaştırılan", "\uE930", "Success"));
             UiKpis.Add(new("Reddedilen / İptal", Count("rejected", "cancelled").ToString("N0"), "Kapanan diğer kayıtlar", "\uE814", "Danger"));
             UiKpis.Add(new("Aktif Personel", data.ActiveStaff.ToString("N0"), "Görev alabilir personel", "\uE77B", "Purple"));
+            DashboardNeighborhoodRows.Clear(); foreach (var row in data.ByNeighborhood) DashboardNeighborhoodRows.Add(row);
+            DashboardTrendRows.Clear(); foreach (var row in data.Trend) DashboardTrendRows.Add(row);
+            DashboardTrendPoints.Clear();
+            var max = Math.Max(1, data.Trend.Select(row => row.Count).DefaultIfEmpty(1).Max());
+            for (var index = 0; index < data.Trend.Count; index++)
+                DashboardTrendPoints.Add(new System.Windows.Point(index * 624d / Math.Max(1, data.Trend.Count - 1), 200 - data.Trend[index].Count * 190d / max));
+            UiRequests.Clear(); foreach (var row in data.RecentRequests) UiRequests.Add(new(row.TrackingNumber, row.CitizenName,
+                row.Title, row.CategoryDisplay, row.Neighborhood, row.DepartmentName, row.AssignedStaffName,
+                row.UrgencyDisplay, row.StatusDisplay, row.CreatedDisplay));
+            UiActivities.Clear(); foreach (var row in data.RecentActivities) UiActivities.Add(new(row.Time, row.Title, row.Detail));
+            CriticalRequestCount = data.Critical;
+            AverageResolution = data.AverageResolutionHours?.ToString("N1") + (data.AverageResolutionHours.HasValue ? " saat" : "Veri yok");
+            ShowErrorState = false;
+            DashboardUpdatedLabel = "Son yenileme · " + DateTime.Now.ToString("dd MMMM, HH:mm", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"));
         }
-        catch (Exception error) { ErrorMessage = error.Message; }
+        catch (Exception error) { ErrorMessage = error.Message; ShowErrorState = true; }
     }
 
     [RelayCommand]
@@ -302,7 +351,9 @@ public partial class MainViewModel : ObservableObject
         { ErrorMessage = "Önce güncellenecek talebi seçin."; return; }
         try
         {
-            SelectedRequest = await _api.UpdateRequestAsync(
+            SelectedRequest = _user?.Role == "staff"
+                ? await _api.UpdateStaffRequestAsync(SelectedRequest.Id, RequestEditStatusOption.Key, RequestNote, RequestCitizenMessage)
+                : await _api.UpdateRequestAsync(
                 SelectedRequest.Id, RequestEditStatusOption.Key, RequestUrgencyOption.Key,
                 RequestDepartment?.Id, RequestAssignedStaff?.Id, RequestNote, RequestCitizenMessage);
             RequestNote = RequestCitizenMessage = "";
@@ -342,6 +393,7 @@ public partial class MainViewModel : ObservableObject
         {
             var departments = await _api.DepartmentsAsync();
             Departments.Clear(); foreach (var item in departments) Departments.Add(item);
+            RefreshManagedDepartmentChoices();
             if (_user?.Role == "superAdmin")
             {
                 var users = await _api.AdminUsersAsync();
@@ -352,30 +404,46 @@ public partial class MainViewModel : ObservableObject
     }
     [RelayCommand] private async Task CreateAdminUserAsync()
     {
-        if (string.IsNullOrWhiteSpace(NewFirstName) || string.IsNullOrWhiteSpace(NewLastName)
+        if (!ValidateManagedDepartments()) return;
+        if (NewFirstName.Trim().Length < 2 || NewLastName.Trim().Length < 2
             || string.IsNullOrWhiteSpace(NewEmail) || NewPassword.Length < 12)
-        { ErrorMessage = "Ad, soyad, e-posta ve en az 12 karakter parola gereklidir."; return; }
+        { ManagementMessage = "Ad ve soyad en az 2 karakter olmalı. E-posta ve en az 12 karakterli geçici şifre girin."; return; }
         try
         {
-            await _api.CreateAdminUserAsync(NewFirstName, NewLastName, NewEmail,
-                NewPassword, SelectedRoleOption.Key, SelectedDepartment?.Id);
-            NewFirstName = NewLastName = NewEmail = NewPassword = "";
-            ErrorMessage = "Personel hesabı oluşturuldu; ilk girişte parola değiştirilecek.";
-            await LoadAdminDataAsync();
+            await _api.CreateAdminUserAsync(NewFirstName.Trim(), NewLastName.Trim(), NewEmail.Trim(),
+                NewPassword, SelectedRoleOption.Key, SelectedDepartment?.Id, PersonIsActive, PersonNeighborhood.Trim(), SelectedManagedDepartmentIds());
+            NewPerson();
+            await LoadManagementUiAsync();
+            ManagementMessage = "Personel hesabı oluşturuldu ve veritabanına kaydedildi.";
         }
-        catch (Exception error) { ErrorMessage = error.Message; }
+        catch (Exception error) { ManagementMessage = error.Message; }
     }
     [RelayCommand] private async Task SaveAdminUserAsync()
     {
-        if (SelectedAdminUser is null) return;
+        if (SelectedAdminUser is null) { ManagementMessage = "Düzenlemek için tablodan bir personel seçin."; return; }
+        if (!ValidateManagedDepartments()) return;
+        if (NewFirstName.Trim().Length < 2 || NewLastName.Trim().Length < 2 || string.IsNullOrWhiteSpace(NewEmail))
+        { ManagementMessage = "Ad, soyad ve e-posta alanlarını doldurun."; return; }
         try
         {
             await _api.UpdateAdminUserAsync(SelectedAdminUser.Id, SelectedRoleOption.Key,
-                SelectedDepartment?.Id, SelectedAdminUser.IsActive);
-            ErrorMessage = "Rol ve müdürlük ataması güncellendi.";
-            await LoadAdminDataAsync();
+                SelectedDepartment?.Id, PersonIsActive, NewFirstName.Trim(), NewLastName.Trim(), NewEmail.Trim(), PersonNeighborhood.Trim(), SelectedManagedDepartmentIds(), SelectedAdminUser.Email);
+            NewPerson();
+            await LoadManagementUiAsync();
+            ManagementMessage = "Personel bilgileri, rol ve müdürlük ataması kaydedildi.";
         }
-        catch (Exception error) { ErrorMessage = error.Message; }
+        catch (Exception error) { ManagementMessage = error.Message; }
+    }
+
+    [RelayCommand]
+    private void NewPerson()
+    {
+        SelectedAdminUser = null; NewFirstName = NewLastName = NewEmail = NewPassword = "";
+        SelectedRoleOption = AdminRoleOptions.First(option => option.Key == "staff");
+        SelectedDepartment = null; PersonIsActive = true;
+        PersonNeighborhood = "";
+        RefreshManagedDepartmentChoices();
+        ManagementMessage = "Yeni personel için alanları doldurup Yeni Personeli Kaydet düğmesine basın.";
     }
     [RelayCommand] private async Task CreateDepartmentAsync()
     {
@@ -388,6 +456,7 @@ public partial class MainViewModel : ObservableObject
             NewDepartmentName = NewDepartmentCode = "";
             ErrorMessage = "Müdürlük oluşturuldu.";
             await LoadAdminDataAsync();
+            if (CurrentPageKey == "departments") await LoadManagementUiAsync();
         }
         catch (Exception error) { ErrorMessage = error.Message; }
     }
@@ -442,59 +511,20 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ShowModule(string module)
+    private void ShowModule(string module) => NavigateUi(module switch
     {
-        if (module == "profile")
-        {
-            ShowOverview = false; ShowUsers = false; ShowDepartments = false;
-            ShowExtras = false; ShowProfile = true;
-            ProfileFirstName = _user?.FirstName ?? "";
-            ProfileLastName = _user?.LastName ?? "";
-            ProfileEmail = _user?.Email ?? "";
-            ErrorMessage = "";
-            return;
-        }
-        _currentModule = module;
-        ShowProfile = false; ShowOverview = false; ShowUsers = false; ShowDepartments = false; ShowExtras = true;
-        GenericItems.Clear();
-        (SectionTitle, SectionSubtitle) = module switch
-        {
-            "field" => ("Saha Kayıtları", "Mahalle, ekip ve konum bazlı saha kayıtlarını yönetin."),
-            "works" => ("Aktif Çalışmalar", "Devam eden belediye çalışmalarını ve sorumlu ekipleri izleyin."),
-            "inventory" => ("Envanter Yönetimi", "Araç, ekipman, malzeme ve stok durumlarını yönetin."),
-            "orders" => ("İş Emirleri", "Birimlere gönderilen iş emirlerini ve tamamlanma durumlarını takip edin."),
-            "comments" => ("Vatandaş Yorumları", "Mobil uygulamadan gelen yorumları yayınlayın veya yanıtlayın."),
-            "questions" => ("Sorular ve Mesajlar", "Vatandaşların ilettiği soruları cevaplayın."),
-            "content" => ("Uygulama İçerikleri", "Mobil uygulamadaki başlık, duyuru ve yardım metinlerini düzenleyin."),
-            "sms" => ("SMS / Bildirim Gönder", "Kayıtlı vatandaşlara veya seçili gruplara bilgilendirme gönderin."),
-            "hours" => ("Çalışma Saatleri", "Hizmet ve randevu saatlerini gün bazında açıp kapatın."),
-            "settings" => ("Kurum Ayarları", "Belediye iletişim, adres ve uygulama yapılandırmasını yönetin."),
-            "profile" => ("Yönetici Profili", "Giriş yapan yöneticinin profil ve güvenlik bilgilerini düzenleyin."),
-            _ => ("Duyurular", "Belediye duyurularını hazırlayın ve yayınlayın.")
-        };
-        (PrimaryFieldLabel, DetailFieldLabel) = module switch
-        {
-            "inventory" => ("Araç / Malzeme Adı", "Stok, durum ve açıklama"),
-            "orders" => ("İş Emri Başlığı", "Birim, sorumlu ve durum"),
-            "comments" => ("Vatandaş / Konu", "Yanıt metni"),
-            "questions" => ("Vatandaş / Soru", "Verilecek yanıt"),
-            "content" => ("İçerik Başlığı", "Yayınlanacak metin"),
-            "sms" => ("Telefon / Alıcı Grubu", "Gönderilecek mesaj"),
-            "hours" => ("Saat Aralığı", "Açık / Kapalı ve not"),
-            "settings" => ("Ayar Adı", "Ayar değeri"),
-            "profile" => ("Profil Bilgisi", "Yeni değer"),
-            _ => ("Kayıt Başlığı", "Açıklama ve durum")
-        };
-        IsEditorOpen = false;
-        SeedGenericItems(module);
-    }
+        "field" => "map", "works" or "orders" => "tasks", "inventory" => "files",
+        "comments" or "questions" => "requests", "content" => "announcements",
+        "sms" => "notifications", "hours" => "municipality",
+        "settings" => "settings", "profile" => "profile", _ => "announcements"
+    });
 
     [RelayCommand]
     private void ToggleTheme()
     {
         ThemeService.Toggle();
         IsLightTheme = ThemeService.IsLight;
-        ErrorMessage = IsLightTheme ? "Açık tema etkinleştirildi." : "Koyu tema etkinleştirildi.";
+        ThemeNotice.Show(IsLightTheme ? "Açık tema etkinleştirildi." : "Koyu tema etkinleştirildi.");
     }
 
     [RelayCommand]
@@ -515,135 +545,30 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task ChangePasswordAsync()
     {
-        if (NewProfilePassword.Length < 8)
-        { ErrorMessage = "Yeni şifre en az 8 karakter olmalıdır."; return; }
+        if (NewProfilePassword.Length < 12)
+        { ErrorMessage = "Yeni şifre en az 12 karakter olmalıdır."; return; }
         if (NewProfilePassword != ConfirmProfilePassword)
         { ErrorMessage = "Yeni şifre ve doğrulama alanı eşleşmiyor."; return; }
         try
         {
-            await _api.UpdatePasswordAsync(CurrentPassword, NewProfilePassword);
+            _user = await _api.UpdatePasswordAsync(CurrentPassword, NewProfilePassword);
             CurrentPassword = NewProfilePassword = ConfirmProfilePassword = "";
             ErrorMessage = "Şifreniz başarıyla değiştirildi.";
+            NotifyRoleProperties(); await LoadSecurityAsync();
         }
         catch (Exception error) { ErrorMessage = error.Message; }
     }
 
-    [RelayCommand]
-    private void NewGenericItem()
-    {
-        SelectedGenericItem = null;
-        NewRecordTitle = ""; NewRecordDetail = "";
-        EditorTitle = $"Yeni {SectionTitle} Kaydı";
-        IsEditorOpen = true;
-        ErrorMessage = "";
-    }
-
-    [RelayCommand]
-    private void EditGenericItem()
-    {
-        if (SelectedGenericItem is null)
-        { ErrorMessage = "Önce düzenlemek istediğiniz kaydı seçin."; return; }
-        var parts = SelectedGenericItem.Split("  •  ", 2);
-        NewRecordTitle = parts[0];
-        NewRecordDetail = parts.Length > 1 ? parts[1] : "";
-        EditorTitle = "Seçili Kaydı Düzenle";
-        IsEditorOpen = true;
-    }
-
-    [RelayCommand]
-    private void SaveGenericItem()
-    {
-        if (string.IsNullOrWhiteSpace(NewRecordTitle))
-        { ErrorMessage = "Başlık veya alıcı bilgisi zorunludur."; return; }
-        var detail = string.IsNullOrWhiteSpace(NewRecordDetail) ? "Yeni kayıt" : NewRecordDetail.Trim();
-        var saved = $"{NewRecordTitle.Trim()}  •  {detail}";
-        if (SelectedGenericItem is not null)
-        {
-            var index = GenericItems.IndexOf(SelectedGenericItem);
-            if (index >= 0) GenericItems[index] = saved;
-        }
-        else GenericItems.Insert(0, saved);
-        SaveCurrentModule();
-        NewRecordTitle = ""; NewRecordDetail = "";
-        SelectedGenericItem = null;
-        IsEditorOpen = false;
-        ErrorMessage = "Kayıt başarıyla kaydedildi.";
-    }
-
-    [RelayCommand]
-    private void CancelEditor()
-    {
-        NewRecordTitle = ""; NewRecordDetail = "";
-        SelectedGenericItem = null;
-        IsEditorOpen = false;
-        ErrorMessage = "İşlem iptal edildi.";
-    }
-
-    [RelayCommand]
-    private void DeleteGenericItem()
-    {
-        if (SelectedGenericItem is null) return;
-        GenericItems.Remove(SelectedGenericItem);
-        SaveCurrentModule();
-        SelectedGenericItem = null;
-        ErrorMessage = "Seçili kayıt kaldırıldı.";
-    }
-
-    private void SeedGenericItems(string module)
-    {
-        LoadModuleStore();
-        if (_moduleRecords.TryGetValue(module, out var savedRows))
-        {
-            foreach (var row in savedRows) GenericItems.Add(row);
-            return;
-        }
-        var rows = module switch
-        {
-            "field" => new[] { "Cumhuriyet Mahallesi  •  Yol kontrolü / Fen İşleri", "Yeni Mahalle  •  Park bakım incelemesi" },
-            "works" => new[] { "Ana şebeke bakım çalışması  •  Devam ediyor", "Kaldırım yenileme  •  Ekip atandı" },
-            "inventory" => new[] { "Kazıcı yükleyici 01  •  Aktif", "Parke taşı  •  2.450 adet", "Çöp konteyneri  •  18 adet" },
-            "orders" => new[] { "İE-2026-1042  •  Fen İşleri / İşlemde", "İE-2026-1041  •  Temizlik / Tamamlandı" },
-            "comments" => new[] { "Ayşe K.  •  Park temizliği için teşekkürler.", "Mehmet T.  •  Talebim hızlı çözüldü." },
-            "questions" => new[] { "Su kesintisi ne zaman bitecek?  •  Yanıt bekliyor", "Sokak hayvanı bildirimi  •  Cevaplandı" },
-            "content" => new[] { "Ana sayfa karşılama metni  •  Yayında", "Acil numaralar  •  Güncellendi", "Sık sorulan sorular  •  12 içerik" },
-            "sms" => new[] { "Su kesintisi bildirimi  •  342 alıcı", "Etkinlik duyurusu  •  Gönderildi" },
-            "hours" => new[] { "08:30 - 12:30  •  Açık", "13:30 - 17:30  •  Açık", "Hafta sonu  •  Kapalı" },
-            "settings" => new[] { "Çorum Bayat Belediyesi  •  Kurum adı", "0364 381 30 04  •  Telefon", "Bayat / Çorum  •  Adres" },
-            "profile" => new[] { $"{UserDisplayName}  •  {RoleLabel}", "İki adımlı doğrulama  •  Öneriliyor" },
-            _ => new[] { "Planlı su kesintisi  •  Yayında", "Kültür merkezi etkinliği  •  Taslak" }
-        };
-        foreach (var row in rows) GenericItems.Add(row);
-        SaveCurrentModule();
-    }
-
-    private void LoadModuleStore()
-    {
-        if (_moduleRecords.Count > 0 || !File.Exists(_moduleStorePath)) return;
-        try
-        {
-            _moduleRecords = JsonSerializer.Deserialize<Dictionary<string, List<string>>>(
-                File.ReadAllText(_moduleStorePath)) ?? [];
-        }
-        catch { _moduleRecords = []; }
-    }
-
-    private void SaveCurrentModule()
-    {
-        try
-        {
-            _moduleRecords[_currentModule] = GenericItems.ToList();
-            Directory.CreateDirectory(Path.GetDirectoryName(_moduleStorePath)!);
-            File.WriteAllText(_moduleStorePath,
-                JsonSerializer.Serialize(_moduleRecords, new JsonSerializerOptions { WriteIndented = true }));
-        }
-        catch (Exception error) { ErrorMessage = $"Kayıt saklanamadı: {error.Message}"; }
-    }
     [RelayCommand] private async Task Logout()
     {
-        await _api.LogoutAsync();
+        try { await _api.LogoutAsync(); }
+        catch { _api.ForgetLocalSession(); }
         _user = null; IsLoggedIn = false;
-        Identifier = "admin@akillibayat.gov.tr"; ErrorMessage = "";
+        ThemeNotice.Clear();
+        ClearSessionViews();
+        Identifier = ""; ErrorMessage = "";
         NotifyRoleProperties();
+        Sessions.Clear(); MfaSetupSecret = MfaSetupCode = MfaRecoveryCodes = "";
     }
 
     private void NotifyRoleProperties()
@@ -652,7 +577,16 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(SuperAdminMenuVisibility));
         OnPropertyChanged(nameof(ManagerMenuVisibility));
         OnPropertyChanged(nameof(ReportsMenuVisibility));
+        OnPropertyChanged(nameof(NavigationGroups));
+        OnPropertyChanged(nameof(QuickAccessItems));
+        RefreshWorkspaceNavigation();
+        OnPropertyChanged(nameof(SearchKindOptions));
+        OnPropertyChanged(nameof(CanAssignRequests)); OnPropertyChanged(nameof(CanUpdateRequests));
+        OnPropertyChanged(nameof(CanManagePlatform));
+        OnPropertyChanged(nameof(CanManagePrivacy));
+        OnPropertyChanged(nameof(CanViewDeliveries));
     }
+    public void Dispose() { ThemeNotice.Dispose(); _api.Dispose(); _updates.Dispose(); }
 }
 
 public sealed record MetricCard(string Label, int Value);

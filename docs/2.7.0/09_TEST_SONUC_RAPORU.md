@@ -1,0 +1,14 @@
+# Test sonuç raporu
+
+Bu belge tek başına başarılı sürüm kanıtı değildir. Teslimdeki test-results.json ve eşlik eden loglar esas alınır; kaynak parmak izi değişmişse yeniden doğrulama gerekir.
+
+Bu geliştirme sırasında doğrulananlar:
+
+- Tam API/güvenlik regresyonu: 99/99 test başarılı. Son sürümün kaynak parmak izi ve sekiz kontrolün sonucu test-results.json içindedir.
+- Genişletilen yeni demo testi: 10/10 başarılı (1.415 kayıt, tekrar seed, üretim koruması, roller, onay sırası, revizyon, dinamik izin, harita kapsamı, ek karantinası).
+- Masaüstü yeni API sözleşmesi: başarılı. Gerçek giriş, 8 türün JSON eşlemesi, yeni kayıt/düzenleme, yeniden doğrulanmış onay, harita verisi, ViewModel liste/KPI ve çıkış temizliği.
+- Çevrimdışı WPF: 216 sayfa/tema/genişlik, 20 kabuk ölçüsü; semantik metin kontrastı ≥4,5:1. Tema bildiriminin 2 saniye sonra kapanması ayrıca testli.
+
+Yakalanıp giderilen hatalar: Joi güncelleme varsayılanı, yeni ekranın tema önplan mirası, müdürlüğü olan hesaplarda giriş yanıtının JSON tip uyumsuzluğu ve paket filtresinin oturum servisi kaynaklarını yanlış dışlaması. Paketleme öncesi göreli JavaScript bağımlılığı bütünlük kontrolü eklendi; paketleme betikleri de kaynak parmak izine dahil edildi.
+
+Çevrimdışı çizim testi gerçek kullanıcı tıklama testi değildir. Canlı harita zemini, fiziksel yüksek DPI/touch/ekran okuyucu, kurumsal ağ, gerçek imzalı güncelleme, temiz makinede kurulum/kaldırma ve bağımsız sızma testi ayrı kabul ister. Bu kalemler geçilmiş sayılmaz.

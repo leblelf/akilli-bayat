@@ -1,0 +1,36 @@
+AKILLI BAYAT 2.6.0 - TEKNIK TESLIM PAKETI
+7 Kasim 2026
+
+Bu paket kurulum, sunum ve teknik devir icin hazirlanmistir.
+CANLI URETIM ONAYI DEGILDIR. Henuz merkezi sunucu adresi yoktur.
+
+1. 01_Windows_Kurulum: Windows x64 kurulum dosyasi. Eski uygulamayi kaldirmadan
+   ayni uygulama kimligi uzerine gunceller. Windows yonetici onayi gerekebilir.
+2. 02_Tasinabilir_Windows: Tum klasoru birlikte kopyalayin ve AkilliBayatAdmin.exe
+   dosyasini acin. .NET calisma zamani dahil; tek EXE'yi ayirmayin.
+3. 03_Kaynak_Kod: Windows istemcisi, vatandas PWA'si, backend, testler ve teslim
+   betikleri. Gercek .env, sifre, veritabani ve kullanici oturumlari yoktur.
+4. 04_Belgeler: Kurulum, kullanim, bilinen eksikler ve test raporlari.
+5. 05_Onizleme/Onizleme.html: Sunucu olmadan tasarimi sunmak icin acin.
+   Gorsellerdeki sayilar yalniz izole test verisidir; gercek belediye verisi degildir.
+6. 06_Test_Kanitlari: Bu kaynak surumune ait otomatik test ciktisi.
+7. DOSYA_DOGRULAMA.json: SHA-256 dosya listesi. Paketi_Dogrula.ps1 ile kontrol edilir.
+
+ILK CALISTIRMA
+Sunucu kurulduktan sonra giris ekraninda "Sunucu baglanti ayarlari" acilir.
+Bilgi islem biriminin verdigi HTTPS API adresi girilir ve baglanti test edilir.
+Ilk yonetici hesabi backend uzerinde kurumun belirledigi benzersiz sifreyle
+olusturulur. Bu pakette ortak kullanici adi/sifre yoktur.
+
+ONEMLI SINIRLAR
+- Sunucu olmadan giris, kayit ve diger gercek veri islemleri kullanilamaz.
+- Kurulum dijital olarak imzali degildir. Windows guvenligini kapatmayin.
+- Guvenli uygulama ici guncelleme icin imzali GitHub surumu ve yayinci pini gerekir.
+- Harita icin internet ve Microsoft Edge WebView2 gerekir; dis tarayici alternatifi var.
+- Mobil istemci PWA kaynak kodudur; APK/AAB/IPA bu pakette yoktur.
+- Tum eski gereksinimler tamamlanmis degildir; KNOWN_ISSUES.md dosyasini inceleyin.
+- Canliya gecis: HTTPS/MongoDB kurulumu, yedek-geri yukleme testi, hesap/MFA kurulumu,
+  kurum kabul testleri ve bagimsiz guvenlik/KVKK incelemesi gerektirir.
+
+Bu paket mevcut bilgisayardaki kurulu uygulamayi kendiliginden degistirmez.
+Kurulumun temiz bir test Windows cihazinda kurum tarafindan denenmesi gerekir.

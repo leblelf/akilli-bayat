@@ -1,0 +1,38 @@
+<UserControl ui:Presentation.Animate="True" Foreground="{DynamicResource TextPrimary}" xmlns:ui="clr-namespace:AkilliBayatAdmin.Controls" x:Class="AkilliBayatAdmin.Views.OfficialWebsiteView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="{StaticResource PageSpacing}">
+  <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel><TextBlock Text="Belediye Bilgileri" Style="{StaticResource PageTitle}"/><TextBlock Text="Resmî web sitesinden alınan bilgiler ve kurumsal kaynaklar" Style="{StaticResource BodySecondary}" Margin="0,4,0,0"/></StackPanel>
+   <StackPanel Grid.Column="1" Orientation="Horizontal"><Button Content="Listeyi Yenile" Style="{StaticResource SecondaryButton}" Command="{Binding LoadMunicipalityInfoCommand}"/><Button Content="Resmî Siteden Güncelle" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Command="{Binding SyncWebsiteCommand}" Visibility="{Binding ReportsMenuVisibility}"/></StackPanel>
+  </Grid>
+  <Border Style="{StaticResource SubtleCard}" Margin="0,0,0,16" Visibility="{Binding WebsiteSyncMessage, Converter={StaticResource StringNotEmptyVisibility}}"><TextBlock Text="{Binding WebsiteSyncMessage}" TextWrapping="Wrap"/></Border>
+  <Grid Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource Card}" Margin="0,0,8,0"><StackPanel>
+    <TextBlock Text="{Binding MunicipalityInfo.Name}" Style="{StaticResource SectionTitle}"/>
+    <TextBlock Text="Belediye Başkanı" Style="{StaticResource Caption}" Margin="0,18,0,5"/><TextBlock Text="{Binding MunicipalityInfo.MayorName}" FontSize="17" FontWeight="SemiBold"/>
+    <TextBlock Text="Adres" Style="{StaticResource Caption}" Margin="0,18,0,5"/><TextBlock Text="{Binding MunicipalityInfo.Address}" TextWrapping="Wrap"/>
+    <TextBlock Text="Telefon" Style="{StaticResource Caption}" Margin="0,14,0,5"/><TextBlock Text="{Binding MunicipalityInfo.Phone}"/>
+    <TextBlock Text="Faks" Style="{StaticResource Caption}" Margin="0,14,0,5"/><TextBlock Text="{Binding MunicipalityInfo.Fax}"/>
+    <TextBlock Text="E-posta" Style="{StaticResource Caption}" Margin="0,14,0,5"/><TextBlock Text="{Binding MunicipalityInfo.Email}"/>
+   </StackPanel></Border>
+   <Border Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,0"><StackPanel>
+    <TextBlock Text="Site Bağlantısı" Style="{StaticResource SectionTitle}"/><TextBlock Text="www.corumbayat.bel.tr" Foreground="{DynamicResource Accent}" Margin="0,14,0,6"/>
+    <TextBlock Text="Son başarılı kontrol" Style="{StaticResource Caption}" Margin="0,14,0,5"/><TextBlock Text="{Binding MunicipalityInfo.SyncDisplay}"/>
+    <TextBlock Text="{Binding MunicipalityInfo.ContentSummary}" TextWrapping="Wrap" Style="{StaticResource BodySecondary}" Margin="0,18,0,0"/>
+    <TextBlock Text="Son 40 haber bağlantısı ve güncel liste sayfaları kontrol edilir. Tam içerik ve belgeler resmî kaynakta açılır. Geçmiş etkinlikler arşivde tutulur." TextWrapping="Wrap" Style="{StaticResource BodySecondary}" Margin="0,14,0,18"/>
+    <Button Content="Belediyenin Sitesini Aç" Style="{StaticResource SecondaryButton}" Command="{Binding OpenOfficialResourceCommand}" CommandParameter="https://www.corumbayat.bel.tr/"/>
+    <StackPanel Orientation="Horizontal" Margin="0,12,0,0"><Button Content="Haberler" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateUiCommand}" CommandParameter="news"/><Button Content="Duyurular" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Command="{Binding NavigateUiCommand}" CommandParameter="announcements"/></StackPanel>
+   </StackPanel></Border>
+  </Grid>
+  <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Kurumsal Kaynaklar ve Hizmetler" Style="{StaticResource SectionTitle}"/>
+   <TextBlock Text="Birimler, hizmetler, meclis kararları, faaliyet raporları, ihaleler ve kent rehberi" Style="{StaticResource BodySecondary}" Margin="0,5,0,16"/>
+   <TextBox Text="{Binding OfficialResourceSearch, UpdateSourceTrigger=PropertyChanged}" ToolTip="Başlık veya kategori ara" Margin="0,0,0,16"/>
+   <DataGrid ItemsSource="{Binding OfficialResourcesView}" IsReadOnly="True" Height="420"><DataGrid.Columns>
+    <DataGridTextColumn Header="Başlık" Binding="{Binding Title}" Width="*"/><DataGridTextColumn Header="Bölüm" Binding="{Binding Category}" Width="180"/>
+    <DataGridTemplateColumn Header="Kaynak" Width="110"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+     <Button Content="Görüntüle" Style="{StaticResource SecondaryButton}" Height="32" MinWidth="86" Command="{Binding DataContext.OpenOfficialResourceCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding Url}"/>
+    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+   </DataGrid.Columns></DataGrid>
+  </StackPanel></Border>
+ </StackPanel></ScrollViewer>
+</UserControl>

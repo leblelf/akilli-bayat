@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {validatedSurveyAnswers,createSurveySummary,countSurveyResponse,finishSurveySummary} from '../src/services/survey-results.js';
+const survey={details:{questions:[{id:'single',title:'Seçim',options:['Yol','Park']},{id:'multiple',title:'Çoklu',type:'multiple',options:['Yol','Park']},{id:'rating',title:'Puan',type:'rating',min:1,max:5},{id:'text',title:'Öneri',type:'text'}]}};
+const answers=[{questionId:'single',value:'Yol'},{questionId:'multiple',value:['Yol','Park']},{questionId:'rating',value:4},{questionId:'text',value:'Daha çok yeşil alan.'}];
+test('all four survey answer types validate without coercion',()=>{assert.deepEqual(validatedSurveyAnswers(survey,answers),answers);for(const [index,value] of [[0,['Yol']],[1,['Park','Park']],[1,[]],[2,6],[2,'4'],[3,'   '],[3,{text:'x'}]])assert.throws(()=>validatedSurveyAnswers(survey,answers.map((a,i)=>i===index?{...a,value}:a)));});
+test('multiple-choice denominator is respondents; rating average correct; text never published in summary',()=>{const summary=createSurveySummary(survey);countSurveyResponse(summary,{answers});countSurveyResponse(summary,{answers:answers.map(a=>a.questionId==='rating'?{...a,value:2}:a.questionId==='multiple'?{...a,value:['Park']}:a)});const r=finishSurveySummary(summary);assert.deepEqual(r[1].options.map(o=>o.percentage),[50,100]);assert.equal(r[2].average,3);assert.equal(r[3].answeredCount,2);assert.equal(JSON.stringify(r).includes('Daha çok'),false);});

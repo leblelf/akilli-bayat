@@ -5,6 +5,16 @@ namespace AkilliBayatAdmin.Views;
 public partial class AccountView : UserControl
 {
     public AccountView() => InitializeComponent();
+    private async void EnrollMfa_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainViewModel vm) await vm.BeginMfaEnrollmentAsync(CurrentPassword.Password);
+        CurrentPassword.Clear();
+    }
+    private async void DisableMfa_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainViewModel vm) await vm.DisableMfaWithPasswordAsync(CurrentPassword.Password);
+        CurrentPassword.Clear();
+    }
     private async void ChangePassword_Click(object sender, RoutedEventArgs e)
     {
         if (DataContext is not MainViewModel vm) return;

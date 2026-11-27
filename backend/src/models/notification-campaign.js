@@ -1,6 +1,9 @@
 import mongoose from 'mongoose';
 
 const notificationCampaignSchema = new mongoose.Schema({
+  eventKey: { type: String, maxlength: 180 },
+  kind: { type: String, enum: ['announcement', 'requestUpdate', 'operationUpdate'], default: 'announcement' },
+  operation: { type: mongoose.Schema.Types.ObjectId, ref: 'OperationRecord' },
   title: { type: String, required: true, trim: true, maxlength: 120 },
   message: { type: String, required: true, trim: true, maxlength: 1000 },
   imageUrl: { type: String, trim: true, maxlength: 1000, default: '' },
@@ -23,4 +26,6 @@ const notificationCampaignSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 notificationCampaignSchema.index({ status: 1, scheduledAt: 1 });
+notificationCampaignSchema.index({ target: 1, users: 1, scheduledAt: -1 });
+notificationCampaignSchema.index({ eventKey: 1 }, { unique: true, sparse: true });
 export const NotificationCampaign = mongoose.model('NotificationCampaign', notificationCampaignSchema);

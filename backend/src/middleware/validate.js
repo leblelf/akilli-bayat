@@ -4,7 +4,8 @@ export const validate = (schema, source = 'body') =>
   (request, _response, next) => {
     const { value, error } = schema.validate(request[source], {
       abortEarly: false,
-      stripUnknown: true,
+      allowUnknown: false,
+      stripUnknown: false,
     });
     if (error) {
       const errors = Object.fromEntries(
