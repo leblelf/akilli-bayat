@@ -15,7 +15,7 @@ Güncelleme: 27 Kasım 2026. Bu rapor final-release kabulünün gerçek durum ka
 - Ayrı proje deposu: `akilli_bayat_mobil`; üst klasördeki diğer projeler kapsam dışı.
 - Mevcut remote: `https://github.com/leblelf/akilli-bayat.git`; yeni depo veya görünürlük değişikliği yapılmayacak.
 - HEAD: `e5a3938`. Çok sayıda mevcut değiştirilmiş ve izlenmeyen proje dosyası var. Kullanıcı değişiklikleri ve geçmiş korunacak; toplu sıfırlama yapılmayacak.
-- Git geçmişi Gitleaks 8.30.1 ile, çalışma ağacı ayrıca redakte edilerek tarandı; bulgu yok. Son indeks/diff ve uzak yayın doğrulaması henüz yapılmadı.
+- Git geçmişi Gitleaks 8.30.1 ile, çalışma ağacı ve yayın indeksi ayrıca redakte edilerek tarandı; bulgu yok. Kaynak sürümü `6d2d0c3` ile mevcut `origin/main` dalına fast-forward olarak yayınlandı; force-push uygulanmadı.
 
 ## Tamamlanan kabul işleri
 
@@ -37,7 +37,7 @@ Güncelleme: 27 Kasım 2026. Bu rapor final-release kabulünün gerçek durum ka
 ## Kalan kabul / dış bağımlılıklar
 
 - Kurulu uygulamanın 2.11.0 güncellemesi ve mevcut kayıt/oturum koruma kontrolü.
-- GitHub için son staged diff incelemesi, kontrollü commit/push ve uzak doğrulama.
+- GitHub sürüm varlığına imzasız yerel demo kurulumunun, açık release-candidate uyarısıyla eklenmesi.
 - Tüm ekranların bütün rol ve canlı veri kombinasyonlarında kullanıcı kabulü; diğer listelerde kapsamlı sunucu sayfalaması.
 - Temiz ikinci Windows, yüksek DPI/ekran okuyucu, yük ve felaket kurtarma kabulü.
 - Çok belgeli iş/audit/bildirim yazımları için transaction/outbox dayanıklılığı.
