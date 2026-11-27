@@ -9,7 +9,7 @@
     <AssemblyName>AkilliBayatAdmin</AssemblyName>
     <RootNamespace>AkilliBayatAdmin</RootNamespace>
     <ApplicationIcon>Assets\app_icon.ico</ApplicationIcon>
-    <Version>2.11.0</Version>
+    <Version>2.11.1</Version>
     <Platforms>AnyCPU;x64</Platforms>
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
   </PropertyGroup>

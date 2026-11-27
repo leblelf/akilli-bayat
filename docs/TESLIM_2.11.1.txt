@@ -1,0 +1,39 @@
+AKILLI BAYAT — 2.11.1 BAĞIMSIZ SUNUM SÜRÜMÜ
+27 Kasım 2026
+
+Bu tek dosyalık Windows x64 kurulum paketi, yalnız yerel sunum içindir.
+Node.js 24 ve MongoDB 8.3 bileşenleri paketin içinde bulunur; hedef
+bilgisayarda ayrıca Node.js veya MongoDB kurulması gerekmez. Yönetim
+istemcisi kendi .NET çalışma zamanını da içerir.
+
+KURULUM
+1. AkilliBayatDemoSetup-2.11.1.exe dosyasını çalıştırın.
+2. Kurulum bitince Masaüstündeki “Akıllı Bayat Demo” kısayolunu açın.
+3. Uygulama açılınca demo verileri ilk çalıştırmada yerel ve ayrı bir
+   dizine hazırlanır. Paket kurulu kurum sunucusuna veya gerçek veriye
+   bağlanmaz.
+
+ÖN KOŞULLAR
+- Windows 10/11 x64.
+- Harita görünümü için Microsoft Edge WebView2 Runtime. Güncel Windows
+  10/11 sistemlerinde çoğunlukla yüklüdür; yoksa uygulamanın diğer
+  ekranları çalışır, harita görünümü kullanılamaz.
+- İnternet, Node.js, MongoDB, .NET SDK veya Visual Studio gerekmez.
+
+VERİ VE GÜVENLİK
+Demo MongoDB yalnız 127.0.0.1:47117 adresinde dinler. İlk çalıştırmadaki
+rastgele hesap parolaları, oturumlar ve demo verileri kullanıcının yerel
+demo dizininde oluşur; kurulum dosyasına ve GitHub deposuna eklenmez.
+Güncelleme mevcut demo verisini ve oturum dosyalarını silmez. Demo amaçlı
+gömülü veritabanı üretim sunucusu değildir.
+
+LİSANSLAR
+Paket Node.js çalışma zamanı ile MongoDB Community Server 8.3 çalışma
+zamanını içerir. MongoDB lisans/metinleri uygulama klasöründeki
+runtime/mongodb dizininde bulunur.
+
+SINIRLAR
+Bu paket canlı belediye sistemi değildir. Merkezi HTTPS sunucusu, kurum
+kimlik doğrulaması, TLS/MongoDB yetkilendirmesi, imzalı otomatik güncelleme,
+SMS/e-posta/push sağlayıcıları ve üretim yedekleme politikası ayrıca
+kurulmalıdır.

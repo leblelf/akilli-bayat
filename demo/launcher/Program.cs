@@ -24,8 +24,12 @@ public static class LauncherHost
         return start;
     }
 
-    public static string FindNode()
+    public static string FindNode(string root)
     {
+        var bundled = Path.Combine(root, "runtime", "node", "node.exe");
+        if (File.Exists(bundled) && (File.GetAttributes(bundled) & FileAttributes.ReparsePoint) == 0)
+            return bundled;
+
         var folders = new[] {
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "nodejs"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "nodejs")
@@ -37,7 +41,7 @@ public static class LauncherHost
             var candidate = Path.Combine(clean, "node.exe");
             if (File.Exists(candidate)) return candidate;
         }
-        throw new FileNotFoundException("Node.js bulunamadı. Kurulum kılavuzundaki ön koşulları tamamlayın.");
+        throw new FileNotFoundException("Node.js bulunamadı. Uygulama bileşenleri eksik; kurulumu onarın.");
     }
 }
 
@@ -61,12 +65,19 @@ internal static class Program
         {
             try { acquired = singleton.WaitOne(0); }
             catch (AbandonedMutexException) { acquired = true; }
-            if (!acquired) { ActivateExisting(); return 0; }
+            if (!acquired)
+            {
+                if (ActivateExisting()) return 0;
+                // A previous launcher can be releasing its mutex while it closes.
+                // Do not silently discard a legitimate new launch when no window exists.
+                acquired = singleton.WaitOne(2000);
+                if (!acquired) throw new InvalidOperationException("Başlatıcı başka bir işlem tarafından kullanılıyor. Birkaç saniye sonra yeniden deneyin.");
+            }
             if (ActivateExisting()) return 0;
             var root = AppContext.BaseDirectory;
             if (!File.Exists(Path.Combine(root, "demo", "run-demo.mjs")))
                 throw new FileNotFoundException("Başlatıcı demo dosyalarının yanında bulunmalıdır. Uygulamayı onarın veya yeniden kurun.");
-            var start = LauncherHost.CreateStartInfo(LauncherHost.FindNode(), root);
+            var start = LauncherHost.CreateStartInfo(LauncherHost.FindNode(root), root);
             var logFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AkilliBayatDemo", "logs");
             Directory.CreateDirectory(logFolder);
             var logFile = Path.Combine(logFolder, "launcher.log");
@@ -98,7 +109,7 @@ internal static class Program
             if (host.ExitCode != 0)
             {
                 MessageBoxW(IntPtr.Zero,
-                    "Akıllı Bayat başlatılamadı. Başka bir demo penceresi açıksa onu kullanın. Node.js ve MongoDB kurulumunu kontrol edin.\n\nAyrıntılı günlük:\n" + logFile,
+                    "Akıllı Bayat başlatılamadı. Başka bir demo penceresi açıksa onu kullanın. Uygulama bileşenlerini onarın.\n\nAyrıntılı günlük:\n" + logFile,
                     "Akıllı Bayat — Başlatma sorunu", 0x10);
             }
             return host.ExitCode;

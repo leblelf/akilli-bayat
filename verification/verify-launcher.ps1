@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Executable,[Parameter(Mandatory=$true)][string]$WorkingDirectory)
+param([Parameter(Mandatory=$true)][string]$Executable,[Parameter(Mandatory=$true)][string]$WorkingDirectory,[switch]$UseBundledNode)
 $ErrorActionPreference = 'Stop'
 $Executable = [IO.Path]::GetFullPath($Executable)
 $WorkingDirectory = [IO.Path]::GetFullPath($WorkingDirectory)
@@ -18,6 +18,12 @@ New-Item -ItemType Directory -Path (Join-Path $WorkingDirectory 'demo') | Out-Nu
 $testExe = Join-Path $WorkingDirectory 'AkilliBayatDemo.exe'
 Copy-Item -LiteralPath $Executable -Destination $testExe
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures\launcher-host.mjs') -Destination (Join-Path $WorkingDirectory 'demo\run-demo.mjs')
+if ($UseBundledNode) {
+    $node = (Get-Command node.exe -ErrorAction Stop).Source
+    $runtimeNode = Join-Path $WorkingDirectory 'runtime\node'
+    New-Item -ItemType Directory -Path $runtimeNode | Out-Null
+    Copy-Item -LiteralPath $node -Destination (Join-Path $runtimeNode 'node.exe')
+}
 $first = $null
 $second = $null
 try {
@@ -27,10 +33,11 @@ try {
     if (-not (Test-Path -LiteralPath $observed)) { throw 'Launcher did not start its child.' }
     $state = Get-Content -LiteralPath $observed -Raw | ConvertFrom-Json
     if (-not $state.outputRedirected -or $state.cwd.TrimEnd('\') -ne $WorkingDirectory.TrimEnd('\') -or $state.args.Count -ne 1 -or $state.args[0] -ne '--desktop') { throw 'Incorrect child process context.' }
+    if ($UseBundledNode -and ([IO.Path]::GetFullPath($state.execPath) -ne [IO.Path]::GetFullPath((Join-Path $WorkingDirectory 'runtime\node\node.exe')))) { throw 'Launcher did not select the bundled Node.js runtime.' }
     $second = Start-Process -FilePath $testExe -WindowStyle Hidden -PassThru
     if (-not $second.WaitForExit(2000) -or $second.ExitCode -ne 0) { throw 'Repeated launch should reuse the existing instance.' }
     if (-not $first.WaitForExit(10000) -or $first.ExitCode -ne 0) { throw 'Launcher must exit cleanly with its host.' }
-    Write-Output 'PASS native launcher: Windows GUI subsystem; real Node child; redirected output; paths with spaces; duplicate launch suppression; clean exit. No database accessed.'
+    Write-Output 'PASS native launcher: Windows GUI subsystem; real Node child; bundled-runtime selection when requested; redirected output; paths with spaces; duplicate launch suppression; clean exit. No database accessed.'
 } finally {
     foreach ($process in @($first,$second)) { if ($process -and -not $process.HasExited) { $process.Kill($true); $process.WaitForExit() } }
 }

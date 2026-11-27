@@ -9,7 +9,9 @@ if (!process.argv[2] || (await fs.lstat(runtime)).isSymbolicLink()) throw new Er
 const owner = JSON.parse(await fs.readFile(path.join(runtime, 'demo-owner.json'), 'utf8'));
 assert.equal(owner.application, 'akilli-bayat-demo-v270');
 assert.equal(JSON.parse(await fs.readFile(path.join(runtime, '..', 'acceptance-owner.json'), 'utf8')).purpose, 'disposable-final-acceptance');
-const base = 'http://127.0.0.1:4100/api/v1';
+const port = Number(process.argv[3] || 4100);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid local acceptance port.');
+const base = `http://127.0.0.1:${port}/api/v1`;
 const call = async (route, token, method = 'GET', body) => {
   const response = await fetch(base + route, { method, signal: AbortSignal.timeout(10000),
     headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
@@ -19,7 +21,7 @@ const call = async (route, token, method = 'GET', body) => {
 const health = await call('/health');
 assert.equal(health.body?.data?.demo, true);
 assert.equal(health.body?.data?.instance, 'akilli-bayat-demo-v270');
-assert.equal(health.body?.data?.version, '2.11.0');
+assert.equal(health.body?.data?.version, '2.11.1');
 const inventory = JSON.parse(await fs.readFile(path.join(runtime, 'demo-inventory.json'), 'utf8'));
 assert.equal(inventory.total, 1415);
 const platform=JSON.parse(await fs.readFile(path.join(runtime,'citizen-platform-inventory.json'),'utf8'));

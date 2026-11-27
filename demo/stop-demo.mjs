@@ -6,6 +6,8 @@ const owner = JSON.parse(await fs.readFile(path.join(runtime, 'demo-owner.json')
 if (owner.application !== 'akilli-bayat-demo-v270' || (await fs.lstat(runtime)).isSymbolicLink()) throw new Error('Demo sahiplik doğrulaması başarısız.');
 const { control } = JSON.parse(await fs.readFile(path.join(runtime, 'private-config.json'), 'utf8'));
 if (!control) throw new Error('Demo kontrol anahtarı eksik.');
-const response = await fetch('http://127.0.0.1:4100/__demo/stop', { method: 'POST', headers: { 'X-Demo-Control': control }, signal: AbortSignal.timeout(10000) });
+const apiPort = Number(process.env.AKILLI_BAYAT_DEMO_PORT || 4100);
+if (!Number.isInteger(apiPort) || apiPort < 1024 || apiPort > 65535) throw new Error('Geçersiz yerel demo portu.');
+const response = await fetch(`http://127.0.0.1:${apiPort}/__demo/stop`, { method: 'POST', headers: { 'X-Demo-Control': control }, signal: AbortSignal.timeout(10000) });
 if (!response.ok) throw new Error('Demo güvenli durdurma reddedildi.');
 console.log('Demo API ve ayrı MongoDB örneği güvenli biçimde durduruluyor.');

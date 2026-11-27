@@ -9,8 +9,13 @@ import { spawn, spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const runtime = path.resolve(process.env.AKILLI_BAYAT_DEMO_HOME || path.join(root, 'demo', '.runtime'));
+const apiPort = Number(process.env.AKILLI_BAYAT_DEMO_PORT || 4100);
+const mongoPort = Number(process.env.AKILLI_BAYAT_DEMO_MONGO_PORT || 47117);
+if (!Number.isInteger(apiPort) || !Number.isInteger(mongoPort) || apiPort < 1024 || mongoPort < 1024 || apiPort > 65535 || mongoPort > 65535 || apiPort === mongoPort)
+  throw new Error('Geçersiz yerel demo portu.');
 if (runtime === root || runtime === path.parse(runtime).root) throw new Error('Güvenli ayrı demo dizini gerekli.');
 const exists = async file => fs.access(file).then(() => true, () => false);
+const regularFile = async file => fs.lstat(file).then(stat => stat.isFile() && !stat.isSymbolicLink(), () => false);
 await fs.mkdir(runtime, { recursive: true });
 if ((await fs.lstat(runtime)).isSymbolicLink()) throw new Error('Demo dizini bağlantı olamaz.');
 const ownerFile = path.join(runtime, 'demo-owner.json');
@@ -33,24 +38,31 @@ const config = JSON.parse(await fs.readFile(configFile, 'utf8'));
 const { findWindowsDefender } = await import('../backend/src/services/scanner-discovery.js');
 const demoScanner = await findWindowsDefender();
 Object.assign(process.env, { NODE_ENV: 'development', DOTENV_CONFIG_PATH: path.join(runtime, 'unused.env'), AKILLI_BAYAT_DEMO: '1',
-  PORT: '4100', API_HOST: '127.0.0.1', MONGODB_URI: 'mongodb://127.0.0.1:47117/akilli_bayat_demo_v270', MONGODB_TLS: '0',
+  PORT: String(apiPort), API_HOST: '127.0.0.1', MONGODB_URI: `mongodb://127.0.0.1:${mongoPort}/akilli_bayat_demo_v270`, MONGODB_TLS: '0',
   JWT_ACCESS_SECRET: config.access, JWT_REFRESH_SECRET: config.refresh, SECURITY_ENCRYPTION_KEY: config.encryption,
   JWT_ACCESS_TTL: '10m', JWT_REFRESH_TTL_DAYS: '30', MFA_REQUIRED_ROLES: '', TRUST_PROXY: '0', TRUSTED_PROXY_IPS: '',
-  CORS_ORIGINS: 'http://127.0.0.1:4100', PRIVATE_STORAGE_PATH: path.join(runtime, 'private-storage'), MAIL_PROVIDER: '', MALWARE_SCANNER_PATH: demoScanner, MALWARE_SCANNER_KIND: 'defender',
+  CORS_ORIGINS: `http://127.0.0.1:${apiPort}`, PRIVATE_STORAGE_PATH: path.join(runtime, 'private-storage'), MAIL_PROVIDER: '', MALWARE_SCANNER_PATH: demoScanner, MALWARE_SCANNER_KIND: 'defender',
   PASSKEY_ORIGIN: '', PASSKEY_RP_ID: '', WEB_PUSH_PUBLIC_KEY: '', WEB_PUSH_PRIVATE_KEY: '', WEB_PUSH_SUBJECT: '' });
 const listening = port => new Promise(resolve => { const socket = net.connect({ host: '127.0.0.1', port }); socket.setTimeout(700); socket.once('connect', () => { socket.destroy(); resolve(true); }); socket.once('error', () => resolve(false)); socket.once('timeout', () => { socket.destroy(); resolve(false); }); });
-if (await listening(4100) || await listening(47117)) throw new Error('Demo portları kullanımda. Çalışan demo varsa onu kullanın; farklı servise bağlanılmadı.');
+if (await listening(apiPort) || await listening(mongoPort)) throw new Error('Demo portları kullanımda. Çalışan demo varsa onu kullanın; farklı servise bağlanılmadı.');
 let mongod = process.env.AKILLI_BAYAT_DEMO_MONGOD;
+let mongoSource = mongod ? 'environment' : '';
+const bundledMongo = path.join(root, 'runtime', 'mongodb', 'bin', process.platform === 'win32' ? 'mongod.exe' : 'mongod');
+if (!mongod && await regularFile(bundledMongo)) {
+  mongod = bundledMongo;
+  mongoSource = 'bundled';
+}
 if (!mongod && process.platform === 'win32') {
   const serverRoot = path.join(process.env.ProgramFiles || 'C:\\Program Files', 'MongoDB', 'Server');
-  for (const version of (await fs.readdir(serverRoot)).sort().reverse()) { const candidate = path.join(serverRoot, version, 'bin', 'mongod.exe'); if (await exists(candidate)) { mongod = candidate; break; } }
+  if (await exists(serverRoot)) for (const version of (await fs.readdir(serverRoot)).sort().reverse()) { const candidate = path.join(serverRoot, version, 'bin', 'mongod.exe'); if (await regularFile(candidate)) { mongod = candidate; mongoSource = 'system'; break; } }
 }
-if (!mongod) throw new Error('MongoDB Server bulunamadı. Kurulum kılavuzundaki gereksinimleri tamamlayın.');
+if (!mongod) throw new Error('MongoDB bileşeni bulunamadı. Uygulama kurulumunu onarın.');
+console.log(`DEMO_RUNTIME MongoDB: ${mongoSource || 'custom'}`);
 const dbPath = path.join(runtime, 'mongodb-data'); await fs.mkdir(dbPath, { recursive: true });
-const mongo = spawn(mongod, ['--dbpath', dbPath, '--bind_ip', '127.0.0.1', '--port', '47117', '--logpath', path.join(runtime, 'mongodb.log'), '--logappend'], { windowsHide: true, stdio: 'ignore' });
+const mongo = spawn(mongod, ['--dbpath', dbPath, '--bind_ip', '127.0.0.1', '--port', String(mongoPort), '--logpath', path.join(runtime, 'mongodb.log'), '--logappend'], { windowsHide: true, stdio: 'ignore' });
 mongo.on('error', error => { console.error('Demo MongoDB başlatılamadı:', error.message); process.exitCode = 1; });
 let ready = false;
-for (let i = 0; i < 40; i++) { if (await listening(47117)) { ready = true; break; } await new Promise(resolve => setTimeout(resolve, 250)); }
+for (let i = 0; i < 40; i++) { if (await listening(mongoPort)) { ready = true; break; } await new Promise(resolve => setTimeout(resolve, 250)); }
 if (!ready) { mongo.kill(); throw new Error('Demo MongoDB hazır olmadı. Gerçek veritabanına geçilmedi.'); }
 let server, stopQueue, stopping = false;
 const mongoose = (await import('../backend/node_modules/mongoose/index.js')).default;
@@ -98,12 +110,12 @@ try {
     }
     app(req, res);
   });
-  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(4100, '127.0.0.1', resolve); });
-  console.log('DEMO_READY http://127.0.0.1:4100/api/v1/health');
+  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(apiPort, '127.0.0.1', resolve); });
+  console.log(`DEMO_READY http://127.0.0.1:${apiPort}/api/v1/health`);
   if (process.argv.includes('--desktop')) {
     const executable = process.env.AKILLI_BAYAT_DEMO_EXE || path.join(root, 'desktop', 'AkilliBayatAdmin.exe');
     if (!await exists(executable)) throw new Error('Demo masaüstü dosyası bulunamadı. AKILLI_BAYAT_DEMO_EXE yolunu veya teslim paketini kontrol edin.');
-    const desktop = spawn(executable, [], { windowsHide: false, stdio: 'ignore', env: { ...process.env, AKILLI_BAYAT_API_URL: 'http://127.0.0.1:4100/api/v1/', AKILLI_BAYAT_ENABLE_LOCAL_DEV: '1' } });
+    const desktop = spawn(executable, [], { windowsHide: false, stdio: 'ignore', env: { ...process.env, AKILLI_BAYAT_API_URL: `http://127.0.0.1:${apiPort}/api/v1/`, AKILLI_BAYAT_ENABLE_LOCAL_DEV: '1' } });
     desktop.once('error', async error => { console.error(error.message); await stop(); });
     desktop.once('exit', () => void stop());
   }

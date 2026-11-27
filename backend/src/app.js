@@ -82,7 +82,7 @@ for (const router of [profileRouter, requestRouter, citizenRouter, adminRouter, 
     });
   }
 }
-apiRouter.get('/health', (_req, res) => res.json({ success: true, data: { status: 'ok', version: '2.11.0', demo: env.demo, instance: env.demo ? 'akilli-bayat-demo-v270' : 'municipality-api' } }));
+apiRouter.get('/health', (_req, res) => res.json({ success: true, data: { status: 'ok', version: '2.11.1', demo: env.demo, instance: env.demo ? 'akilli-bayat-demo-v270' : 'municipality-api' } }));
 apiRouter.use('/updates', updateRouter);
 apiRouter.use('/public', publicRouter);
 apiRouter.use('/auth', authRouter);
