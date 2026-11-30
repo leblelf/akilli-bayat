@@ -1,0 +1,18 @@
+AKILLI BAYAT VATANDAŞ MOBİL SUNUMU — 1.5.0
+
+Dosya: Akilli-Bayat-Vatandas-Demo-1.5.0.apk
+
+ANDROID TELEFONA KURULUM
+1. APK dosyasını telefona aktarın.
+2. Dosyaya dokunun ve Android'in istediği “bu kaynaktan yüklemeye izin ver”
+   iznini yalnız bu APK için onaylayın.
+3. Kurulumdan sonra Akıllı Bayat uygulamasını açın.
+
+SUNUMDA ORTAK ÇALIŞMA
+Windows demo kurulumu da aynı bilgisayarda açık olmalıdır. Masaüstündeki
+“Akıllı Bayat Ortak Mobil” kısayolu, telefon ve bilgisayar aynı güvenilir
+Wi-Fi ağına bağlıyken ortak sunum akışını gösterir.
+
+NOT
+Bu APK bir vatandaş uygulaması sunum prototipidir. Merkezi HTTPS canlı sunucu
+kurulmadığı için gerçek vatandaş verisi veya üretim servisi değildir.
