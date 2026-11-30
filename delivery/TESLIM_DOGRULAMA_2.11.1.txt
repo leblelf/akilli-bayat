@@ -1,0 +1,11 @@
+AKILLI BAYAT 2.11.1 — TESLİM DOSYASI DOĞRULAMA
+
+Dosya: AkilliBayatDemoSetup-2.11.1.exe
+Boyut: 141.398.738 bayt (134,8 MB)
+SHA-256:
+BBC9DA3171943D42654CD2E802C6E95840E262AEB7C997FBAE4CA2579A04688A
+
+Windows'ta doğrulamak için PowerShell açıp bu komutu çalıştırın:
+Get-FileHash .\AkilliBayatDemoSetup-2.11.1.exe -Algorithm SHA256
+
+Çıktıdaki Hash değeri yukarıdaki değerle aynı olmalıdır.
