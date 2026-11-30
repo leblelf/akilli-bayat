@@ -1,0 +1,14 @@
+AKILLI BAYAT — GELİŞTİRMEYE DEVAM ETME
+
+1. 02_GELISTIRME_KAYNAK_KODU/AkilliBayat_Kaynak_Kodu_2.11.1.zip arşivini
+   yazılabilir bir klasöre çıkarın.
+2. README.md dosyasını açın.
+3. Geliştirme için Node.js 24, MongoDB Server 8, .NET 10 SDK ve Android Studio
+   gibi araçlar gerekebilir. Bunlar teslim kurulumuna gerekmez; yalnız kaynak
+   kod geliştirirken gerekir.
+4. Gerçek .env, MongoDB verisi, kişisel demo parolaları ve oturum dosyaları
+   bu arşive bilerek konulmamıştır.
+5. Kaynak depoyu güncel tutmak için:
+   https://github.com/leblelf/akilli-bayat
+
+Sürüm: 2.11.1

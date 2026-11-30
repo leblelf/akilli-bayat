@@ -1,0 +1,26 @@
+AKILLI BAYAT — TESLİM KLASÖRÜ REHBERİ (2.11.1)
+
+Bu klasör üç bölüme ayrılmıştır:
+
+01_TESLIM_EDILECEK
+  Sunum veya teslim için yalnız bu klasördeki AkilliBayatDemoSetup-2.11.1.exe
+  dosyasını gönderin. Hedef bilgisayarda Node.js, MongoDB, Visual Studio veya
+  .NET SDK kurulumu gerekmez.
+
+02_GELISTIRME_KAYNAK_KODU
+  Geliştirmeye devam etmek için kaynak kod arşivi burada bulunur. Önce bu
+  arşivi, masaüstü yerine Belgeler gibi yazılabilir bir klasöre çıkarın.
+  Ardından README.md ve docs/TESLIM_2.11.1.txt dosyalarını okuyun.
+  Paketlenmiş node_modules, derleme çıktıları, test kalıntıları ve yerel demo
+  parolaları kaynak arşivde bulunmaz; bunlar yeniden oluşturulur.
+
+03_DOKUMANLAR
+  Teslim açıklaması, sürüm notları ve SHA-256 doğrulama bilgisi bulunur.
+
+GÜNCEL SÜRÜM
+  2.11.1 — bağımsız yerel sunum paketi.
+  GitHub: https://github.com/leblelf/akilli-bayat
+
+NOT
+  Eski masaüstü klasörü geri dönüş için korunmuştur. Teslim için onun içindeki
+  eski kurulum dosyalarını değil, bu yeni klasördeki 2.11.1 dosyasını kullanın.
